@@ -1,0 +1,106 @@
+---
+title: SvelteKit
+description: Serve Better Payment from a SvelteKit catch-all server route.
+---
+
+<Since version="0.13.0" />
+
+`better-payment/sveltekit` returns `GET` and `POST` handlers for a catch-all server route.
+
+## 1. Create the payment instance
+
+```typescript
+// src/lib/payment.server.ts
+import { betterPayment, iyzico } from 'better-payment';
+
+const createPayment = () =>
+  betterPayment({
+    mode: process.env.NODE_ENV === 'production' ? 'production' : 'sandbox',
+    providers: {
+      iyzico: iyzico({
+        apiKey: process.env.IYZICO_API_KEY!,
+        secretKey: process.env.IYZICO_SECRET_KEY!,
+      }),
+    },
+    handler: {
+      onCallback: async (result) => markOrder(result.paymentId, result.status),
+      callbackRedirect: (result) => `/orders/${result.paymentId}?payment=${result.status}`,
+    },
+  });
+
+let instance: ReturnType<typeof createPayment> | undefined;
+
+export const getBetterPayment = () => (instance ??= createPayment());
+```
+
+The `.server.ts` suffix keeps the module and your keys out of the browser bundle. Creating the instance in a function means the build does not need the environment variables.
+
+`vite dev` does not load `.env` into `process.env`. In development, export the variables in your shell, or read them from SvelteKit: `$env/dynamic/private` in SvelteKit 2, `$app/env/private` in SvelteKit 3 (declare them in `src/env.ts` first).
+
+## 2. Add the server route
+
+```typescript
+// src/routes/api/pay/[...path]/+server.ts
+import { toSvelteKitHandler } from 'better-payment/sveltekit';
+import { getBetterPayment } from '../../../../lib/payment.server';
+
+export const { GET, POST } = toSvelteKitHandler(getBetterPayment);
+```
+
+`[...path]` matches everything under `/api/pay`: requests from your frontend and the callbacks from banks.
+
+## 3. Start a payment
+
+The routes are served under `/api/pay`, so the frontend calls them directly:
+
+```typescript
+const res = await fetch('/api/pay/iyzico/payment/init-3ds', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(paymentRequest),
+});
+```
+
+The [typed client](/docs/integrations/nextjs#3-start-a-payment-from-the-frontend) (`better-payment/client`) wraps the same routes.
+
+## 4. Callback URLs
+
+Set `callbackUrl` to `https://yoursite.com/api/pay/<provider>/payment/complete-3ds`. The handler verifies the callback, calls `onCallback` and redirects the customer with `callbackRedirect`.
+
+For PayTR, set the **notification URL** in the PayTR panel to `https://yoursite.com/api/pay/paytr/callback`.
+
+## 5. Allow the callbacks through the CSRF check
+
+In production, SvelteKit answers a form-urlencoded POST with 403 when its `Origin` header is not your own site or listed in `csrf.trustedOrigins`. Bank callbacks are such requests.
+
+When the customer's browser posts the callback (3D Secure), add the exact origin of the page that posts it:
+
+```typescript
+// vite.config.ts (SvelteKit 3)
+sveltekit({
+  csrf: { trustedOrigins: ['https://provider.example'] },
+});
+```
+
+On SvelteKit 2, the option is `kit.csrf.trustedOrigins` in `svelte.config.js`.
+
+Server-to-server notifications, such as PayTR's, have no `Origin` header, so no exact origin matches them. They need `trustedOrigins: ['*']`, which turns the check off for the whole app. Better Payment verifies the callbacks itself; keep the check for your other routes in a hook:
+
+```typescript
+// src/hooks.server.ts
+import type { Handle } from '@sveltejs/kit';
+
+export const handle: Handle = async ({ event, resolve }) => {
+  const { request, url } = event;
+  const safe = ['GET', 'HEAD', 'OPTIONS'].includes(request.method);
+  // Other content types, such as JSON, need a CORS preflight before a browser sends them
+  const type = request.headers.get('content-type');
+  const form =
+    !type || /^(application\/x-www-form-urlencoded|multipart\/form-data|text\/(plain|ping))/i.test(type.trim());
+  const sameOrigin = request.headers.get('origin') === url.origin;
+  if (!safe && form && !sameOrigin && !url.pathname.startsWith('/api/pay/')) {
+    return new Response('Cross-site requests are forbidden', { status: 403 });
+  }
+  return resolve(event);
+};
+```

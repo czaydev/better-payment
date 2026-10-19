@@ -80,6 +80,7 @@ const PAGE_ICONS: Record<string, LucideIcon | Logo> = {
   "integrations/frameworks": Boxes,
   "integrations/nextjs": { logo: "nextjs.svg" },
   "integrations/react-router": { logo: "react-router.svg" },
+  "integrations/sveltekit": { logo: "sveltekit.svg" },
   "integrations/express": { logo: "express.svg" },
   "integrations/fastify": { logo: "fastify.svg" },
   "integrations/hono": { logo: "hono.svg" },

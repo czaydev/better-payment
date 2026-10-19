@@ -8,7 +8,7 @@ Framework tiles (`*.svg` except `elysia.svg`) are the [Simple Icons](https://sim
 
 | File | Source |
 |---|---|
-| `nextjs.svg`, `react-router.svg`, `express.svg`, `fastify.svg`, `hono.svg`, `node.svg`, `cloudflare-workers.svg`, `deno.svg`, `bun.svg` | Simple Icons 16.35.0 (`nextdotjs`, `reactrouter`, `express`, `fastify`, `hono`, `nodedotjs`, `cloudflareworkers`, `deno`, `bun`) |
+| `nextjs.svg`, `react-router.svg`, `sveltekit.svg`, `express.svg`, `fastify.svg`, `hono.svg`, `node.svg`, `cloudflare-workers.svg`, `deno.svg`, `bun.svg` | Simple Icons 16.35.0 (`nextdotjs`, `reactrouter`, `svelte`, `express`, `fastify`, `hono`, `nodedotjs`, `cloudflareworkers`, `deno`, `bun`) |
 | `elysia.svg` | elysiajs.com/assets/elysia.svg (unmodified) |
 | `providers-iyzico.png` | iyzico.com favicon |
 | `providers-paytr.png` | paytr.com favicon |
