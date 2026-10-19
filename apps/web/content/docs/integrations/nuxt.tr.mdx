@@ -1,0 +1,70 @@
+---
+title: Nuxt
+description: Better Payment'i bir Nuxt veya Nitro catch-all sunucu route'undan sunun.
+---
+
+<Since version="0.13.0" />
+
+`better-payment/nuxt` bir h3 event handler'ı döndürür. h3 v1 (Nuxt 3 ve 4, Nitro 2) ve h3 v2 ile çalışır.
+
+## 1. Ödeme örneğini oluşturun [#1-create-the-payment-instance]
+
+```typescript
+// server/utils/payment.ts
+import { betterPayment, iyzico } from 'better-payment';
+
+const createPayment = () =>
+  betterPayment({
+    mode: process.env.NODE_ENV === 'production' ? 'production' : 'sandbox',
+    providers: {
+      iyzico: iyzico({
+        apiKey: process.env.IYZICO_API_KEY!,
+        secretKey: process.env.IYZICO_SECRET_KEY!,
+      }),
+    },
+    handler: {
+      onCallback: async (result) => markOrder(result.paymentId, result.status),
+      callbackRedirect: (result) => `/orders/${result.paymentId}?payment=${result.status}`,
+    },
+  });
+
+let instance: ReturnType<typeof createPayment> | undefined;
+
+export const getBetterPayment = () => (instance ??= createPayment());
+```
+
+`server/` içindeki dosyalar tarayıcı paketine girmez. Örneği bir fonksiyon içinde oluşturmak, build'in ortam değişkenlerine ihtiyaç duymamasını sağlar.
+
+## 2. Sunucu route'unu ekleyin [#2-add-the-server-route]
+
+```typescript
+// server/api/pay/[...path].ts
+import { toH3Handler } from 'better-payment/nuxt';
+import { getBetterPayment } from '~~/server/utils/payment';
+
+export default toH3Handler(getBetterPayment);
+```
+
+`[...path]`, `/api/pay` altındaki her şeyi bütün metodlar için yakalar. `~~` projenin kök klasörüdür.
+
+h3 v2'de bu route'lar için global bir middleware içinde `readBody` çağırmayın: istek gövdesi yalnız bir kez okunabilir ve handler boş bir callback alır.
+
+## 3. Ödeme başlatın [#3-start-a-payment]
+
+Route'lar `/api/pay` altında sunulur, frontend onları doğrudan çağırır:
+
+```typescript
+const res = await fetch('/api/pay/iyzico/payment/init-3ds', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(paymentRequest),
+});
+```
+
+[Tipli istemci](/docs/integrations/nextjs#3-start-a-payment-from-the-frontend) (`better-payment/client`) aynı route'ları sarmalar.
+
+## 4. Callback adresleri [#4-callback-urls]
+
+`callbackUrl`'i `https://siteniz.com/api/pay/<provider>/payment/complete-3ds` olarak ayarlayın. Handler callback'i doğrular, `onCallback`'i çağırır ve müşteriyi `callbackRedirect` ile yönlendirir.
+
+PayTR için PayTR panelindeki **bildirim URL'ini** `https://siteniz.com/api/pay/paytr/callback` olarak ayarlayın.

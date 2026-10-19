@@ -1,0 +1,70 @@
+---
+title: Nuxt
+description: Serve Better Payment from a Nuxt or Nitro catch-all server route.
+---
+
+<Since version="0.13.0" />
+
+`better-payment/nuxt` returns an h3 event handler. It works with h3 v1 (Nuxt 3 and 4, Nitro 2) and h3 v2.
+
+## 1. Create the payment instance
+
+```typescript
+// server/utils/payment.ts
+import { betterPayment, iyzico } from 'better-payment';
+
+const createPayment = () =>
+  betterPayment({
+    mode: process.env.NODE_ENV === 'production' ? 'production' : 'sandbox',
+    providers: {
+      iyzico: iyzico({
+        apiKey: process.env.IYZICO_API_KEY!,
+        secretKey: process.env.IYZICO_SECRET_KEY!,
+      }),
+    },
+    handler: {
+      onCallback: async (result) => markOrder(result.paymentId, result.status),
+      callbackRedirect: (result) => `/orders/${result.paymentId}?payment=${result.status}`,
+    },
+  });
+
+let instance: ReturnType<typeof createPayment> | undefined;
+
+export const getBetterPayment = () => (instance ??= createPayment());
+```
+
+Files in `server/` never reach the browser bundle. Creating the instance in a function means the build does not need the environment variables.
+
+## 2. Add the server route
+
+```typescript
+// server/api/pay/[...path].ts
+import { toH3Handler } from 'better-payment/nuxt';
+import { getBetterPayment } from '~~/server/utils/payment';
+
+export default toH3Handler(getBetterPayment);
+```
+
+`[...path]` matches everything under `/api/pay`, for every method. `~~` is the project root.
+
+On h3 v2, do not call `readBody` in a global middleware for these routes: the request body can be read only once, and the handler would receive an empty callback.
+
+## 3. Start a payment
+
+The routes are served under `/api/pay`, so the frontend calls them directly:
+
+```typescript
+const res = await fetch('/api/pay/iyzico/payment/init-3ds', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(paymentRequest),
+});
+```
+
+The [typed client](/docs/integrations/nextjs#3-start-a-payment-from-the-frontend) (`better-payment/client`) wraps the same routes.
+
+## 4. Callback URLs
+
+Set `callbackUrl` to `https://yoursite.com/api/pay/<provider>/payment/complete-3ds`. The handler verifies the callback, calls `onCallback` and redirects the customer with `callbackRedirect`.
+
+For PayTR, set the **notification URL** in the PayTR panel to `https://yoursite.com/api/pay/paytr/callback`.
