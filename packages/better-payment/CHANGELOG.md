@@ -6,6 +6,13 @@ earlier `1.x`–`3.x` releases are superseded and should not be used (see "Why t
 Upgrading from `3.x`? Read the migration guide:
 https://better-payment.czaylabs.com/docs/whats-new
 
+## 0.13.0-beta.0
+
+### Added
+
+- Add the reconciliation API: `better-payment/reconciliation` lists PayTR, iyzico, Akbank and Parampos daily transactions as normalized, deduplicated rows and matches them against local orders without changing any payment; other providers answer `NOT_SUPPORTED` Thanks to @Enard52.
+- Add `verifyCard()`: verify a card without charging it with a small 3D Secure pre-authorization (1 TRY by default, configurable per provider via `verifyCard: { amount, currency }`) that is released automatically once the authentication succeeds. The callback result is marked `verification: 'card'` with `voided` and, when `saveCard` was set, the stored-card tokens. New `verification.pending/succeeded/failed/void_failed` events; the automatic release runs through hooks and emits `payment.cancelled`, and a failed release emits `verification.void_failed`. Providers without pre-authorization throw `NOT_SUPPORTED`. New handler route `POST /:provider/verify-card/init-3ds` Thanks to @Enard52.
+
 ## 0.12.1
 
 ### Fixed

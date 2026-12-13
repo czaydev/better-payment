@@ -7,6 +7,13 @@ description: Release history and breaking changes for better-payment.
   The version history was reset. `0.0.1` is the first release of the reworked package. Releases `1.x`–`3.x` had incorrect provider integrations and callback checks that could be bypassed. Do not use them. See [What's New in 0.0.1](/docs/whats-new) for the reasoning and a step-by-step migration guide.
 </Callout>
 
+## 0.13.0-beta.0
+
+### Added
+
+- **[Reconciliation](/docs/guides/reconciliation):** list a provider's daily transactions and match them against your orders with `reconciliationPlugin()` or `createReconciliation()`, without changing any payment Thanks to [@Enard52](https://github.com/Enard52).
+- **[Card verification](/docs/payments/verify-card):** `verifyCard()` checks a card with a small 3D Secure hold that is released automatically — before saving the card or starting a subscription. Works on providers with pre-authorization (iyzico, Parampos, Akbank, Sipay, Albaraka Türk); others throw `NOT_SUPPORTED`. Thanks to [@Enard52](https://github.com/Enard52).
+
 ## 0.12.1
 
 ### Fixed
