@@ -62,7 +62,7 @@ Her satır, bir sağlayıcının belirli bir ödeme türü için ne aldığını
 | `minAmount`, `maxAmount` | sınırsız | Ödenen tutar için kapsayıcı sınırlar |
 | `validFrom`, `validTo` | her zaman | Geçerlilik aralığı; `validFrom` dahil, `validTo` hariç |
 
-Kart alanları büyük/küçük harf duyarsız eşleştirilir. Bir sağlayıcının birkaç satırı olabilir; ödemeyle eşleşen en ucuz satır o sağlayıcının maliyetidir.
+Kart alanları büyük/küçük harf duyarsız eşleştirilir. Buna Türkçe harfler de dahildir: `'Ziraat'`, `'ZİRAAT'` ile; `'Yapı Kredi'`, `'YAPI KREDİ'` ile eşleşir. Bir sağlayıcının birkaç satırı olabilir; ödemeyle eşleşen en ucuz satır o sağlayıcının maliyetidir.
 
 Maliyetler tam sayı alt birimlerde, float kullanmadan tam sayı aritmetiği ile hesaplanır. Yarım alt birime denk gelen bir yüzde yukarı yuvarlanır: 50,00 TRY'nin %0,95'i 0,475 TRY'dir; bu 48 kuruş olur, 0,05 TRY sabit ücretle toplam 0,53 TRY. Tutarlar 13 tam sayı basamağıyla sınırlıdır, böylece her karşılaştırma tam olur.
 

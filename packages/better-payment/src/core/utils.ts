@@ -45,6 +45,19 @@ export function formatDecimal(
 }
 
 /**
+ * Case-folds a name for comparison, with every Turkish i (İ, I, ı, i) as `i`.
+ * `toLowerCase()` alone does not match "ZİRAAT" with "Ziraat" or "YAPI" with "Yapı",
+ * and a Turkish locale would not match "VISA" with "visa".
+ */
+export function foldCase(value: string): string {
+  return value
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/\u0307/g, '')
+    .replace(/ı/g, 'i');
+}
+
+/**
  * Returns an error message safe to expose (never undefined).
  */
 export function errorMessage(error: unknown, fallback: string): string {

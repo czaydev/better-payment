@@ -258,6 +258,24 @@ describe('commissionRouter', () => {
     expect(unknown.excluded.map((entry) => entry.reason)).toEqual(['card-unknown', 'card-unknown']);
   });
 
+  it.each([
+    ['Ziraat', 'ZİRAAT'],
+    ['Yapı Kredi', 'YAPI KREDİ'],
+    ['YAPI KREDİ', 'yapı kredi'],
+    ['İş Bankası', 'İŞ BANKASI'.normalize('NFD')],
+  ])('matches the bank %s when the BIN lookup returns %s', async (bankName, found) => {
+    const { payment } = setup({
+      binLookup: (bin) => ({ binNumber: bin, bankName: found }),
+      rates: [
+        { provider: 'alpha', rate: '2' },
+        { provider: 'beta', rate: '1', bankName },
+      ],
+    });
+
+    const quote = await payment.router.quote({ price: '100.00', binNumber: '552879' });
+    expect(quote.selected).toBe('beta');
+  });
+
   it('skips unhealthy providers, and fails open when the health monitor throws', async () => {
     const skipped = setup(
       {

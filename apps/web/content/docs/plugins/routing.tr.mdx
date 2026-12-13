@@ -73,6 +73,8 @@ Ayarlanan her koşul eşleşmelidir (VE). Ayarlanmayan bir koşul kuralı kısı
 | `amount` | `{ min, max }` | `{ min: '100', max: '5000.00' }` | `request.price` için kapsayıcı sınırlar, ondalık string |
 | `predicate` | `(ctx) => boolean` | `(ctx) => Number(ctx.request.price) > 500` | Kendi koşulunuz |
 
+`bank` ve `cardFamily`, Türkçe harfler dahil büyük/küçük harf duyarsızdır: `'Ziraat'`, `'ZİRAAT'` ile; `'Yapı Kredi'`, `'YAPI KREDİ'` ile eşleşir.
+
 Bir predicate işlemi, isteği ve çözümlenmiş kart alanlarını (`bin`, `bank`, `cardFamily`, `cardType`, `cardOrigin`, `amount`, `currency`, `installment`, `threeDS`) alır. Bu bağlamı asla log'lamayın: istek kart verisi taşır. Hata fırlatan bir predicate, ödeme sağlayıcıya gitmeden **önce** işlemi `ConfigurationError` ile durdurur; bu, sessizce yanlış POS'a yönlendirmekten daha güvenlidir.
 
 ## Hedefler ve ağırlıklı dağıtım [#targets-and-weighted-splits]
