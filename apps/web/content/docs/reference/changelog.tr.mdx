@@ -7,6 +7,12 @@ description: better-payment'in sürüm geçmişi ve geriye uyumsuz değişiklikl
   Sürüm geçmişi sıfırlandı. `0.0.1`, yeniden yazılan paketin ilk sürümüdür. `1.x`–`3.x` sürümlerinde hatalı sağlayıcı entegrasyonları ve atlatılabilen callback kontrolleri vardı; bunları kullanmayın. Gerekçe ve adım adım geçiş rehberi için [0.0.1'deki yenilikler](/docs/whats-new) sayfasına bakın.
 </Callout>
 
+## 0.12.1
+
+### Düzeltilenler [#fixed]
+
+- **Türkçe büyük harfli banka adları:** [komisyon yönlendirici](/docs/plugins/commission-router) ve [yönlendirme](/docs/plugins/routing) filtreleri artık `'Ziraat'` ile `'ZİRAAT'`, `'Yapı Kredi'` ile `'YAPI KREDİ'` adlarını eşleştirir. Bu oran satırları ve kurallar önceden atlanıyordu. Teşekkürler [@huseyinacikgoz](https://github.com/huseyinacikgoz).
+
 ## 0.12.0
 
 ### Eklenenler [#added]
@@ -40,7 +46,7 @@ description: better-payment'in sürüm geçmişi ve geriye uyumsuz değişiklikl
 - **[Webhook forwarding plugin'i](/docs/plugins/webhook-forwarding):** Ödeme olaylarını diğer mikroservislere HMAC-SHA256 imzalı, üstel geri çekilmeli ve kart verilerinden arındırılmış webhook'lar olarak iletir. Teşekkürler [@Enard52](https://github.com/Enard52).
 - **[Yapı Kredi sağlayıcısı](/docs/banks/yapikredi):** 3D'siz satış, Posnet OOS ile 3D Secure, iade, iptal ve sipariş durumu sorgusu. 3D ödemeler kendi kayıtlarınızdaki siparişle tamamlanır ve bankayla doğrulanır. conversationId verilmediğinde bankaya uygun sipariş kimlikleri üretilir. Teşekkürler [@sizinajans](https://github.com/sizinajans).
 
-### Düzeltilenler [#fixed]
+### Düzeltilenler [#fixed-1]
 
 - **[Failover](/docs/plugins/failover):** kart çekildikten sonra da gelebilen HTTP 500, 502 ve 504 cevaplarından sonra yedek sağlayıcıya geçilmez, böylece bir gateway hatası müşteriyi iki kez ödetemez.
 - **[PayTR sepet biçimi](/docs/providers/paytr):** Direct API ödemeleri artık sepeti Base64 yerine JSON olarak gönderir. iFrame sepet kodlaması ve token imzaları değişmez. Teşekkürler [@sizinajans](https://github.com/sizinajans).
@@ -50,7 +56,7 @@ description: better-payment'in sürüm geçmişi ve geriye uyumsuz değişiklikl
 
 ## 0.11.1
 
-### Düzeltilenler [#fixed-1]
+### Düzeltilenler [#fixed-2]
 
 - **[Parampos hata kodları](/docs/reference/error-codes#what-is-mapped):** başarısız Parampos ödemeleri artık `UNKNOWN` yerine belirli bir `code` döndürüyor (önce bankanın `Banka_Sonuc_Kod` alanı, sonra Param'ın `Sonuc` kodu). Tablo `PARAMPOS_ERROR_CODES` olarak dışa açılır.
 
@@ -75,13 +81,13 @@ description: better-payment'in sürüm geçmişi ve geriye uyumsuz değişiklikl
 
 - Handler yanıtları `exposeRawResponse: true` verilmedikçe sağlayıcının `rawResponse` alanını içermez; `idempotency.scope` farklı çağıranların Idempotency-Key yanıtlarını birbirinden ayırır.
 
-### Düzeltilenler [#fixed-2]
+### Düzeltilenler [#fixed-3]
 
 - `buyer.email` doğrulaması boş alan adı bölümlerini reddeder ve artık geri izleme yapan bir düzenli ifade kullanmaz.
 
 ## 0.8.1
 
-### Düzeltilenler [#fixed-3]
+### Düzeltilenler [#fixed-4]
 
 - Framework adapter'ları 1 MiB'tan büyük istek gövdelerini belleğe okumak yerine 413 ile yanıtlar; sınırı `maxBodySize` ile değiştirebilirsiniz.
 - Akbank: 3D Secure callback'leri sipariş geçmişi sorgusuyla doğrulanır; Akbank'taki sipariş kaydıyla eşleşmeyen callback reddedilir.

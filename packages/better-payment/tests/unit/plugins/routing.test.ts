@@ -149,9 +149,19 @@ describe('routing: rule conditions', () => {
       request: withRequest({ bank: 'Garanti BBVA' }),
     },
     {
+      label: 'bank in Turkish capitals',
+      when: { bank: ['Ziraat', 'Yapı Kredi'] },
+      request: withRequest({ bank: 'YAPI KREDİ' }),
+    },
+    {
       label: 'card family',
       when: { cardFamily: 'bonus' },
       request: withRequest({ cardFamily: 'Bonus' }),
+    },
+    {
+      label: 'card family with a plain capital I',
+      when: { cardFamily: 'Maximum' },
+      request: withRequest({ cardFamily: 'MAXIMUM' }),
     },
     {
       label: 'card type in any casing',

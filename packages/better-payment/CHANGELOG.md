@@ -6,6 +6,12 @@ earlier `1.x`–`3.x` releases are superseded and should not be used (see "Why t
 Upgrading from `3.x`? Read the migration guide:
 https://better-payment.czaylabs.com/docs/whats-new
 
+## 0.12.1
+
+### Fixed
+
+- Match bank and card family names written with Turkish capitals in `commissionRouter` and `routing`: `'Ziraat'` now matches `'ZİRAAT'`, and `'Yapı Kredi'` matches `'YAPI KREDİ'`. Such rate lines and rules were skipped before Thanks to @huseyinacikgoz (#349).
+
 ## 0.12.0
 
 ### Added

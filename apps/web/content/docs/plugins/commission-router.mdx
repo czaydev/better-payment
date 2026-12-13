@@ -62,7 +62,7 @@ Each line says what one provider charges for a kind of payment. A line without a
 | `minAmount`, `maxAmount` | unbounded | Inclusive bounds on the paid amount |
 | `validFrom`, `validTo` | always | Validity window; `validFrom` is inclusive, `validTo` exclusive |
 
-Card fields are matched case-insensitively. A provider may have several lines; the cheapest line that matches the payment is the provider's cost.
+Card fields are matched case-insensitively. This includes the Turkish letters: `'Ziraat'` matches `'ZİRAAT'`, and `'Yapı Kredi'` matches `'YAPI KREDİ'`. A provider may have several lines; the cheapest line that matches the payment is the provider's cost.
 
 Costs are computed in integer minor units with exact integer arithmetic, never with floats. A percentage that lands on half a minor unit is rounded half up: 0.95% of 50.00 TRY is 0.475 TRY, which becomes 48 kuruş, plus a 0.05 TRY fixed fee, for 0.53 TRY. Amounts are capped at 13 integer digits so every comparison stays exact.
 
