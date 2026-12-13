@@ -9,10 +9,10 @@ const budgets = [
   // 0.8.1 security fixes (Akbank order check, body limits, response filtering),
   // 31 kB since the Kuveyt Türk provider, 34 kB since the EST provider, 38 kB since
   // the Sipay provider, 40 kB since QNB, 42 kB with Yapı Kredi, 44 kB with VakıfBank,
-  // 46 kB with Albaraka Türk, 48 kB with Denizbank, 49 kB with QNBpay, 51 kB with Garanti BBVA alongside the
-  // other providers
-  { file: 'dist/index.mjs', maxGzipKb: 51 },
-  { file: 'dist/index.js', maxGzipKb: 51 },
+  // 46 kB with Albaraka Türk, 48 kB with Denizbank, 49 kB with QNBpay, 51 kB with Garanti BBVA,
+  // 52 kB with verifyCard() card verification alongside the other providers
+  { file: 'dist/index.mjs', maxGzipKb: 52 },
+  { file: 'dist/index.js', maxGzipKb: 52 },
   { file: 'dist/client/index.mjs', maxGzipKb: 2 },
   { file: 'dist/client/index.js', maxGzipKb: 2 },
   { file: 'dist/testing/index.mjs', maxGzipKb: 8 },
@@ -41,6 +41,11 @@ const budgets = [
   // measured against beta; 6 kB leaves room for a few more conditions.
   { file: 'dist/routing/index.mjs', maxGzipKb: 6 },
   { file: 'dist/routing/index.js', maxGzipKb: 6 },
+  // Daily transaction lists and order matching (issue #41), a separate subpath so
+  // the provider sources never weigh on better-payment or better-payment/plugins.
+  // 9.65 kB gzip measured against beta, which the main entry pays 0.15 kB of.
+  { file: 'dist/reconciliation/index.mjs', maxGzipKb: 10 },
+  { file: 'dist/reconciliation/index.js', maxGzipKb: 10 },
   { file: 'dist/next/index.mjs', maxGzipKb: 1 },
   { file: 'dist/next/index.js', maxGzipKb: 1 },
   { file: 'dist/express/index.mjs', maxGzipKb: 1 },
