@@ -7,6 +7,7 @@ import {
   type BetterPaymentLogger,
   type PaymentOperation,
 } from 'better-payment';
+import { foldCase } from '../core/utils';
 import type {
   RoutingBinInfo,
   RoutingContext,
@@ -297,8 +298,8 @@ function matches(
   if (expected === undefined) return true;
   if (value === undefined) return false;
   const wanted = typeof expected === 'string' ? [expected] : expected;
-  const normalized = value.toLowerCase();
-  return wanted.some((entry) => entry.toLowerCase() === normalized);
+  const normalized = foldCase(value);
+  return wanted.some((entry) => foldCase(entry) === normalized);
 }
 
 function matchesAny(value: string | undefined, expected: readonly string[]): boolean {

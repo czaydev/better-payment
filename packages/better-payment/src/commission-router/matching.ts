@@ -1,6 +1,7 @@
 // Turning a merchant rate table and one payment into an explainable set of
 // eligible providers. Everything here is pure and deterministic: no clock other
 // than the `now` passed in, no I/O, no floats in the comparison path.
+import { foldCase } from '../core/utils';
 import type { CommissionRate, RouterBinInfo } from './rates';
 import { amountMinor, formatMinor, percentCostMinorScaled } from './rates';
 import type { ExclusionReason } from './types';
@@ -45,13 +46,13 @@ export interface PreparedLine {
 
 function toList(value: string | string[] | undefined): string[] | null {
   if (value === undefined) return null;
-  return (Array.isArray(value) ? value : [value]).map((item) => item.trim().toLowerCase());
+  return (Array.isArray(value) ? value : [value]).map((item) => foldCase(item.trim()));
 }
 
 /**
  * Validates and normalizes the table for one plugin. The table has already
  * passed `validateRateTable`; this only converts decimals to integers and
- * lowercases the card filters.
+ * case-folds the card filters.
  */
 export function prepareRates(rates: readonly CommissionRate[]): PreparedLine[] {
   return rates.map((line, index) => {
@@ -92,8 +93,8 @@ interface LineFailure {
 }
 
 function cardValue(value: string | undefined): string | undefined {
-  const text = value?.trim().toLowerCase();
-  return text ? text : undefined;
+  const text = value?.trim();
+  return text ? foldCase(text) : undefined;
 }
 
 function matchesCardText(

@@ -73,6 +73,8 @@ Every condition that is set must match (AND). An unset condition does not restri
 | `amount` | `{ min, max }` | `{ min: '100', max: '5000.00' }` | Inclusive bounds on `request.price`, decimal strings |
 | `predicate` | `(ctx) => boolean` | `(ctx) => Number(ctx.request.price) > 500` | Your own condition |
 
+`bank` and `cardFamily` ignore case, also for the Turkish letters: `'Ziraat'` matches `'ZİRAAT'`, and `'Yapı Kredi'` matches `'YAPI KREDİ'`.
+
 A predicate gets the operation, the request and the resolved card fields (`bin`, `bank`, `cardFamily`, `cardType`, `cardOrigin`, `amount`, `currency`, `installment`, `threeDS`). Never log that context: the request carries card data. A predicate that throws fails the operation with a `ConfigurationError` **before** the provider is called, which is safer than silently routing to the wrong POS.
 
 ## Targets and weighted splits
