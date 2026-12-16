@@ -1,0 +1,11 @@
+{
+  "title": "Referenz",
+  "icon": "reference",
+  "pages": [
+    "api",
+    "types",
+    "error-codes",
+    "changelog",
+    "external:[Mitwirken](https://github.com/czaydev/better-payment/blob/main/CONTRIBUTING.md)"
+  ]
+}

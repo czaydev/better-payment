@@ -43,7 +43,7 @@ function brandIconsPlugin(): LoaderPlugin {
 /** Sidebar badges per language; languages without their own copy fall back to English */
 const SIDEBAR_BADGES: Record<string, { en: string } & Partial<Record<Locale, string>>> = {
   beta: { en: "Beta", tr: "Beta" },
-  unreleased: { en: "Soon", tr: "Yakında" },
+  unreleased: { en: "Soon", tr: "Yakında", de: "Bald" },
 };
 
 /**

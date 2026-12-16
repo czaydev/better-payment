@@ -1,0 +1,9 @@
+{
+  "title": "Zahlungen",
+  "icon": "payments",
+  "pages": [
+    "pre-authorization",
+    "stored-cards",
+    "basket"
+  ]
+}

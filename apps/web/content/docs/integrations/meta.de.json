@@ -1,0 +1,21 @@
+{
+  "title": "Integrationen",
+  "icon": "integrations",
+  "pages": [
+    "frameworks",
+    "---Fullstack---",
+    "nextjs",
+    "react-router",
+    "---Backend---",
+    "express",
+    "fastify",
+    "hono",
+    "elysia",
+    "node",
+    "---Edge---",
+    "edge",
+    "cloudflare-workers",
+    "deno",
+    "bun"
+  ]
+}

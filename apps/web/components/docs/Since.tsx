@@ -11,15 +11,16 @@ export interface SinceProps {
 type LangText<T> = { en: T } & Partial<Record<Locale, T>>;
 
 const LABELS: Record<ReleaseStatus, LangText<(version: string) => string>> = {
-  stable: { en: (v) => `Added in ${v}`, tr: (v) => `${v} sürümünde eklendi` },
-  beta: { en: (v) => `Beta · ${v}`, tr: (v) => `Beta · ${v}` },
-  unreleased: { en: () => "Not released yet", tr: () => "Henüz yayınlanmadı" },
+  stable: { en: (v) => `Added in ${v}`, tr: (v) => `${v} sürümünde eklendi`, de: (v) => `Neu in ${v}` },
+  beta: { en: (v) => `Beta · ${v}`, tr: (v) => `Beta · ${v}`, de: (v) => `Beta · ${v}` },
+  unreleased: { en: () => "Not released yet", tr: () => "Henüz yayınlanmadı", de: () => "Noch nicht veröffentlicht" },
 };
 
 const TITLES: Partial<Record<ReleaseStatus, LangText<string>>> = {
   beta: {
     en: "In the beta release: npm install better-payment@beta",
     tr: "Beta sürümde: npm install better-payment@beta",
+    de: "In der Beta-Version: npm install better-payment@beta",
   },
 };
 

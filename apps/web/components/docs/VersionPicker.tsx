@@ -12,6 +12,7 @@ type Labels = { version: string; stable: string; beta: string; stableHint: strin
 const LABELS: { en: Labels } & Partial<Record<Locale, Labels>> = {
   en: { version: "Version", stable: "Stable", beta: "Beta", stableHint: "Latest release", betaHint: "Upcoming features" },
   tr: { version: "Sürüm", stable: "Stabil", beta: "Beta", stableHint: "Son sürüm", betaHint: "Yaklaşan özellikler" },
+  de: { version: "Version", stable: "Stabil", beta: "Beta", stableHint: "Neueste Version", betaHint: "Kommende Funktionen" },
 };
 
 /**

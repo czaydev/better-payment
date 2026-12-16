@@ -36,6 +36,13 @@ const LABELS: { en: Labels } & Partial<Record<Locale, Labels>> = {
     examples: "Örnekler",
     examplesHint: "Mağaza ve Demolar",
   },
+  de: {
+    title: "Bereich",
+    docs: "Dokumentation",
+    docsHint: "Anleitungen und API",
+    examples: "Beispiele",
+    examplesHint: "Shops und Demos",
+  },
 };
 
 export function DocsSectionPicker({ current, lang }: DocsSectionPickerProps) {

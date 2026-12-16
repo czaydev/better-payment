@@ -1,0 +1,11 @@
+{
+  "title": "Konzepte",
+  "icon": "concepts",
+  "pages": [
+    "configuration",
+    "handler",
+    "plugins",
+    "events",
+    "testing"
+  ]
+}
