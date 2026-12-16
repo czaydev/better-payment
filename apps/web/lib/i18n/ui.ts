@@ -22,6 +22,19 @@ const LABELS: Partial<Record<Locale, Record<string, string>>> = {
     chooseTheme: "Tema",
     editOnGithub: "GitHub'da düzenle",
   },
+  de: {
+    displayName: "Deutsch",
+    search: "Suchen",
+    searchNoResult: "Keine Ergebnisse",
+    toc: "Auf dieser Seite",
+    tocNoHeadings: "Keine Überschriften",
+    lastUpdate: "Zuletzt aktualisiert",
+    chooseLanguage: "Sprache wählen",
+    nextPage: "Nächste Seite",
+    previousPage: "Vorherige Seite",
+    chooseTheme: "Design",
+    editOnGithub: "Auf GitHub bearbeiten",
+  },
 };
 
 export const i18nUI = defineI18nUI(

@@ -42,10 +42,11 @@
       "names": { "en": "German", "tr": "Almanca" },
       "nativeName": "Deutsch",
       "dir": "ltr",
-      "enabled": false,
+      "enabled": true,
       "ogLocale": "de_DE",
       "intlLocale": "de-DE",
-      "docs": "optional"
+      "docs": "optional",
+      "socialImage": "og-en.png"
     },
     "ru": {
       "code": "ru",

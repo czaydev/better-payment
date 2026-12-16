@@ -1,9 +1,9 @@
 # Docs translations / Doküman çevirileri
 
-The website and docs are published in English (default, `/docs/...`) and Turkish (`/tr/docs/...`).
+The website and docs are published in English (default, `/docs/...`) and Turkish (`/tr/docs/...`), with a partial German translation (`/de/docs/...`) in progress.
 More languages are supported: everything the site knows about languages comes from one registry file, `lib/i18n/locales.json`. URLs, redirects, the navbar language menu, the sitemap, hreflang alternates, metadata, the docs sidebar fallback, the generated docs and the CI checks are all derived from it.
 
-German, Russian and Arabic are already declared in the registry with `enabled: false` (see the translation issues #112-#114). They are not routed, listed or checked until their content lands; enabling one is a one-line change plus translated pages.
+German is enabled with `docs: "optional"` (#112): the site texts and sidebar titles are translated, and pages without a German translation show the English page with a notice. Russian and Arabic are declared in the registry with `enabled: false` (#113, #114). They are not routed, listed or checked until their content lands; enabling one is a one-line change plus translated pages.
 
 ## Files
 
@@ -82,3 +82,27 @@ Keep a glossary per language under this section. Code identifiers (`capture()`, 
 | payment object | ödeme nesnesi |
 | custom provider | özel sağlayıcı |
 | non-3D | 3D'siz |
+
+### German / Deutsch
+
+Address the reader as "Sie".
+
+| English | Deutsch |
+| ------- | ------- |
+| payment provider | Anbieter |
+| payment gateway / service | Payment-Gateway / Zahlungsdienst |
+| payment institution | Zahlungsinstitut |
+| virtual POS | virtuelles POS-Terminal (plural in lists: virtuelle POS) |
+| merchant | Händler |
+| pre-authorization | Vorautorisierung |
+| capture | Capture |
+| refund / partial refund | Erstattung / Teilerstattung |
+| cancel / void | Storno |
+| installment | Rate |
+| stored card / tokenization | gespeicherte Karte / Tokenisierung |
+| request / response | Anfrage / Antwort |
+| error code | Fehlercode |
+| dependency | Abhängigkeit |
+| documentation | Dokumentation (short labels: Doku) |
+| changelog | Änderungsprotokoll |
+| handler, adapter, route, hook, token, sandbox, plugin, endpoint, callback, event, edge runtime | (English term kept) |

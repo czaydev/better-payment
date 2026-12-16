@@ -1,0 +1,10 @@
+{
+  "title": "Anleitungen",
+  "icon": "guides",
+  "pages": [
+    "writing-plugins",
+    "custom-providers",
+    "test-cards",
+    "migration-0-5"
+  ]
+}

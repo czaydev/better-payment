@@ -445,7 +445,7 @@ yüklenir.
 
 ## Dokümantasyon Çevirileri
 
-Web sitesi ve dokümantasyon İngilizce (varsayılan, `/docs/...`) ve Türkçe (`/tr/docs/...`) yayınlanır. Her `content/docs/<yol>.mdx` sayfasının bir `<yol>.tr.mdx` çevirisi, her `meta.json`'ın bir `meta.tr.json`'ı vardır. Ana sayfa metinleri `apps/web/lib/i18n/dictionary.ts` içindedir. Yeni diller ayar dosyasıyla eklenir: kayıt listesi `apps/web/lib/i18n/locales.json` dosyasındadır ve her dilin kodunu, etiketlerini, metin yönünü ve `enabled` bayrağını tutar. `docs: "optional"` işaretli yeni bir dil hiç çevirilmemiş veya birkaç sayfayla başlayabilir (çevrilmemiş sayfalar uyarı ile İngilizce'ye düşer); içeriği hazır olana kadar `enabled: false` kalır.
+Web sitesi ve dokümantasyon İngilizce (varsayılan, `/docs/...`) ve Türkçe (`/tr/docs/...`) yayınlanır. Her `content/docs/<yol>.mdx` sayfasının bir `<yol>.tr.mdx` çevirisi, her `meta.json`'ın bir `meta.tr.json`'ı vardır. Ana sayfa metinleri `apps/web/lib/i18n/dictionary.ts` içindedir. Kısmi bir Almanca çeviri (`/de/docs/...`) sürüyor; sayfaları `<yol>.de.mdx` adını alır. Yeni diller ayar dosyasıyla eklenir: kayıt listesi `apps/web/lib/i18n/locales.json` dosyasındadır ve her dilin kodunu, etiketlerini, metin yönünü ve `enabled` bayrağını tutar. `docs: "optional"` işaretli yeni bir dil hiç çevirilmemiş veya birkaç sayfayla başlayabilir (çevrilmemiş sayfalar uyarı ile İngilizce'ye düşer); içeriği hazır olana kadar `enabled: false` kalır.
 
 - Yalnızca metin çevrilir; kod blokları her dilde İngilizce sayfayla birebir aynı kalır.
 - Başlık yapısı aynı kalır ve her Türkçe başlık İngilizce başlığın id'sini taşır (`## Taksit [#installments]`).

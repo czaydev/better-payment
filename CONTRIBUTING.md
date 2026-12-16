@@ -154,7 +154,7 @@ Use `MockProvider` (`better-payment/testing`) or stub `fetch` for provider tests
 
 ## Translations
 
-The website and docs are published in English (`/docs/...`) and Turkish (`/tr/docs/...`). Every `content/docs/<path>.mdx` has a `<path>.tr.mdx`, and every `meta.json` a `meta.tr.json`. More languages can be added by config: the registry is `apps/web/lib/i18n/locales.json` and records each language's code, labels, text direction and `enabled` flag. A new language with `docs: "optional"` may start with zero or a few translated pages (untranslated pages fall back to English with a notice); it stays `enabled: false` until its content lands.
+The website and docs are published in English (`/docs/...`) and Turkish (`/tr/docs/...`). Every `content/docs/<path>.mdx` has a `<path>.tr.mdx`, and every `meta.json` a `meta.tr.json`. A partial German translation (`/de/docs/...`) is in progress; its pages are `<path>.de.mdx`. More languages can be added by config: the registry is `apps/web/lib/i18n/locales.json` and records each language's code, labels, text direction and `enabled` flag. A new language with `docs: "optional"` may start with zero or a few translated pages (untranslated pages fall back to English with a notice); it stays `enabled: false` until its content lands.
 
 - Translate prose only. Code blocks stay byte-for-byte identical to the English page, in every language.
 - Keep the headings. Every Turkish heading keeps the English heading's id: `## Taksit [#installments]`.

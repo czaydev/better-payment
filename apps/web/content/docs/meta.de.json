@@ -1,0 +1,13 @@
+{
+  "title": "Better Payment",
+  "pages": [
+    "(get-started)",
+    "concepts",
+    "payments",
+    "providers",
+    "integrations",
+    "plugins",
+    "guides",
+    "reference"
+  ]
+}

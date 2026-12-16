@@ -16,7 +16,7 @@ import { GitHubIcon } from "@/components/icons";
 import ThemeToggle from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/i18n/dictionary";
-import { LOCALES, localeName, localePath, type Locale } from "@/lib/i18n/config";
+import { LOCALES, localeName, localePath, localeText, type Locale } from "@/lib/i18n/config";
 import { switchLocale, switchLocalePath } from "@/lib/i18n/switch";
 import { withBasePath } from "@/lib/base-path";
 import { GITHUB_URL, MENU_KEYS, menus, type MenuIcon, type MenuKey } from "@/lib/nav-menu";
@@ -293,7 +293,7 @@ export default function Navbar({
               onMouseEnter={hideSoon}
               className="rounded-full px-3.5 py-2 text-body font-medium whitespace-nowrap text-foreground transition-colors duration-300 hover:bg-muted"
             >
-              {lang === "tr" ? "Örnekler" : "Examples"}
+              {localeText({ en: "Examples", tr: "Örnekler", de: "Beispiele" }, lang)}
             </Link>
           </div>
         </div>
@@ -397,7 +397,7 @@ export default function Navbar({
             );
           })}
           <Link href={localePath(lang, "/examples")} onClick={close} className="px-1 py-3.5 text-body font-semibold text-foreground">
-            {lang === "tr" ? "Örnekler" : "Examples"}
+            {localeText({ en: "Examples", tr: "Örnekler", de: "Beispiele" }, lang)}
           </Link>
           <Separator className="my-1.5" />
           <div className="flex gap-2 pt-2 pb-1">

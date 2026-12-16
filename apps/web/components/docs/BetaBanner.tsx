@@ -9,6 +9,7 @@ import { localeText } from "@/lib/i18n/config";
 const LABELS: { en: { title: string; link: string } } & Partial<Record<Locale, { title: string; link: string }>> = {
   en: { title: "You are viewing the beta docs.", link: "Go to the stable docs" },
   tr: { title: "Beta sürümün dokümanını görüntülüyorsunuz.", link: "Stabil dokümana geç" },
+  de: { title: "Sie sehen die Beta-Dokumentation.", link: "Zur stabilen Dokumentation" },
 };
 
 /** A bar above every page of the beta docs, with a link to the same page in the stable docs */

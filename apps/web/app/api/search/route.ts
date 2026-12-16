@@ -6,5 +6,6 @@ export const { GET } = createFromSource(source, {
   localeMap: {
     en: { language: "english" },
     tr: { language: "turkish" },
+    de: { language: "german" },
   },
 });

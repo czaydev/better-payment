@@ -743,9 +743,373 @@ type DeepPartial<T> = T extends readonly unknown[]
 /** Locale code -> partial dictionary. A language missing here is served fully in English. */
 export type PartialDictionary = DeepPartial<Dictionary>;
 
+const de: PartialDictionary = {
+  accessibility: {
+    skipToContent: "Zum Inhalt springen",
+  },
+  notFound: {
+    title: "Diese Seite ist nicht erreichbar.",
+    description: "Der Link hat sich möglicherweise geändert, oder die Seite existiert nicht mehr. Von hier geht es weiter.",
+    home: "Zur Startseite",
+    docs: "Zur Dokumentation",
+  },
+  meta: {
+    title: "Better Payment — Einheitliches Payment-Gateway für Node.js",
+    description:
+      "Eine einheitliche, typsichere Payment-Gateway-Bibliothek für Node.js und Edge-Runtimes. Binden Sie iyzico, PayTR, Parampos und Akbank über eine konsistente API mit verifizierten Callbacks an.",
+    docsTitleSuffix: "Better Payment Dokumentation",
+    socialImageAlt: "Better Payment — Eine API für türkische Zahlungen.",
+  },
+  nav: {
+    features: "Funktionen",
+    providers: "Anbieter",
+    quickStart: "Schnellstart",
+    docs: "Doku",
+    getStarted: "Loslegen",
+    openMenu: "Menü öffnen",
+    language: "Sprache",
+    theme: "Dunkelmodus umschalten",
+    menu: {
+      product: {
+        label: "Produkt",
+        desc: "Alles, was Sie für Zahlungen in der Türkei brauchen, mit einer typisierten Schnittstelle.",
+        cta: "Produkt entdecken",
+        groups: { payment: "Zahlungsschicht", security: "Sicherheit und Events", extend: "Erweiterbarkeit" },
+        items: {
+          unified: "Einheitliche API", basket: "Warenkorb und Artikel", preAuth: "Vorautorisierung", storedCards: "Gespeicherte Karten",
+          handler: "HTTP-Handler", events: "Events und Callbacks", errorCodes: "Normalisierte Fehler",
+          plugins: "Plugins", customProviders: "Eigene Anbieter", testing: "Testwerkzeuge",
+        },
+      },
+      providers: {
+        label: "Anbieter",
+        desc: "Elf Anbieter hinter einer API: Zahlungsdienste und virtuelle POS-Terminals von Banken.",
+        cta: "Anbieter vergleichen",
+        tagline: "11 Anbieter, eine API.",
+        groups: { gateways: "Zahlungsdienste", banks: "Virtuelle POS der Banken", more: "Mehr" },
+        items: {
+          iyzico: "iyzico", paytr: "PayTR", sipay: "Sipay", parampos: "Parampos",
+          akbank: "Akbank", halkbank: "Halkbank (EST)", isbank: "İş Bankası (EST)", kuveytturk: "Kuveyt Türk",
+          sekerbank: "Şekerbank (EST)", teb: "TEB (EST)", ziraat: "Ziraat Bankası (EST)",
+          customProviders: "Eigenen Anbieter hinzufügen", testCards: "Sandbox-Testkarten",
+        },
+      },
+      developers: {
+        label: "Entwickler",
+        desc: "Typisierte APIs, klare Dokumentation und eine Sandbox für jeden Anbieter. Nehmen Sie noch heute Ihre erste Zahlung an.",
+        cta: "Dokumentation öffnen",
+        groups: { start: "Erste Schritte", integrations: "Integrationen", reference: "Referenz" },
+        items: {
+          docs: "Dokumentation", quickStart: "Schnellstart", installation: "Installation", configuration: "Konfiguration",
+          nextjs: "Next.js", edge: "Edge-Runtimes", frameworks: "Express, Hono und mehr",
+          api: "API-Referenz", types: "Typen", errorCodes: "Fehlercodes", testCards: "Testkarten",
+        },
+      },
+      resources: {
+        label: "Ressourcen",
+        desc: "Versionshinweise, Migrationsanleitungen und die Open-Source-Community hinter dem Projekt.",
+        cta: "Änderungsprotokoll lesen",
+        groups: { releases: "Versionen", community: "Community" },
+        items: {
+          blog: "Blog", changelog: "Änderungsprotokoll", whatsNew: "Umstieg von 3.x", migration: "Migrationsanleitung",
+          github: "GitHub-Repository", npm: "npm-Paket", issues: "Problem melden",
+        },
+      },
+    },
+  },
+  hero: {
+    titleLine1: "Eine API für",
+    titleLine2: "türkische Zahlungen.",
+    lead: "vereint iyzico, PayTR, Sipay, Parampos und sieben Banken in einer typsicheren Schnittstelle, mit signaturgeprüften Callbacks und einem standardmäßig sicheren HTTP-Handler.",
+    getStarted: "Loslegen",
+    star: "Auf GitHub mit Stern markieren",
+    badge: "Neuigkeiten ansehen",
+    proof: {
+      label: "Eine API für",
+      more: "+2 weitere",
+      stats: [
+        { value: "11", label: "Anbieter, eine Schnittstelle" },
+        { value: "0", label: "Laufzeitabhängigkeiten" },
+        { value: "MIT", label: "Open-Source-Lizenz" },
+        { value: "Node + Edge", label: "läuft überall, wo JS läuft" },
+      ],
+    },
+    network: {
+      label: "Der Weg einer Zahlung durch Better Payment",
+      request: "Anfrage",
+      verified: "verifiziert",
+      all: "11 Anbieter",
+      idle: "Eine API · 11 Anbieter",
+      caps: {
+        iyzico: "3D Secure · Non-3D · Erstattung · Storno · BIN · Raten",
+        paytr: "3D Secure (iFrame) · Non-3D · Erstattung · BIN · Raten",
+        parampos: "3D Secure · Non-3D (TRY) · Erstattung · Storno · BIN · Raten",
+        akbank: "3D Secure (3D_PAY) · Non-3D · Erstattung · Storno",
+      },
+    },
+  },
+  code: {
+    copy: "Kopieren",
+    copied: "Kopiert",
+  },
+  compare: {
+    titleLine1: "Jedes Gateway hat eine",
+    titleLine2: "völlig andere API.",
+    lead: "Unterschiedliche Anfrageformate, Signaturen, Fehlerformate und Callback-Regeln. Better Payment setzt jede nach der Spezifikation des Anbieters um und gibt Ihnen einen einzigen Satz von Typen.",
+    without: "Ohne",
+    with: "Mit Better Payment",
+  },
+  features: {
+    titleLine1: "Alles, was Sie brauchen,",
+    titleLine2: "und nichts darüber hinaus.",
+    learnMore: "Mehr erfahren",
+    items: {
+      unified: {
+        title: "Einheitliche API",
+        description:
+          "createPayment, initThreeDSPayment, refund, cancel und getPayment nehmen bei jedem Anbieter dieselben Anfragetypen entgegen und liefern dieselbe Ergebnisstruktur.",
+      },
+      footprint: {
+        title: "Keine Abhängigkeiten",
+        description:
+          "Keine Laufzeitabhängigkeiten, ESM- und CJS-Builds und ein browsersicherer Client. Läuft auf Node.js, Vercel Edge, Cloudflare Workers, Deno und Bun.",
+      },
+      callbacks: {
+        title: "Verifizierte Callbacks",
+        description:
+          "3D-Secure-Callbacks und PayTR-Benachrichtigungen werden in konstanter Zeit gegen Ihre eigenen Zugangsdaten geprüft, bevor etwas als bezahlt gilt.",
+      },
+      handler: {
+        title: "Standardmäßig sicherer Handler",
+        description:
+          "Der HTTP-Handler stellt standardmäßig nur Callbacks und Kartenabfragen bereit. Erstattungen, Stornos und Abfragen erfordern einen authorize-Hook.",
+      },
+      doubleCharge: {
+        title: "Keine Doppelbelastungen",
+        description:
+          "Ein Timeout liefert pending mit NETWORK_ERROR, statt zu raten. Zahlungs-, Erstattungs- und Stornoanfragen werden nie automatisch wiederholt.",
+      },
+    },
+  },
+  providers: {
+    capabilities: "Funktionsumfang",
+    drag: "Zum Vergleichen ziehen",
+    gateway: "Zahlungsdienst",
+    virtualPos: "Virtuelles POS-Terminal (SOAP)",
+    summary: "11 Banken und Zahlungsinstitute, eine API",
+    pick: "Wählen Sie einen Anbieter, um seine API zu vergleichen",
+    estBanks: "Dieselbe Integration für",
+    groups: {
+      gateway: "Zahlungsinstitute",
+      virtualPos: "Virtuelle POS-Terminals",
+      bankPos: "Virtuelle POS der Banken",
+    },
+    iyzico: {
+      description:
+        "IYZWSv2-signierte JSON-API mit Non-3D- und 3D-Secure-Zahlungen, gehostetem Bezahlformular, Bezahlen per IBAN (PWI), Abonnements sowie BIN- und Ratenabfragen.",
+      features: [
+        "Non-3D und 3D Secure",
+        "Gehostetes Bezahlformular",
+        "Bezahlen per IBAN (PWI)",
+        "Abonnements",
+        "BIN- und Ratenabfragen",
+        "Erstattung, Storno, Status",
+      ],
+    },
+    paytr: {
+      description:
+        "iFrame-Bezahlseite mit HMAC-signierten Anfragen. Ergebnisse kommen als Server-Benachrichtigungen an, die der Handler prüft und mit OK beantwortet.",
+      features: [
+        "iFrame-Bezahlseite",
+        "Verifizierte Benachrichtigungen",
+        "BIN- und Ratensätze",
+        "Teil- und Vollerstattungen",
+        "Statusabfragen",
+        "Testmodus",
+      ],
+    },
+    parampos: {
+      description:
+        "Die SOAP-API hinter derselben Schnittstelle: 3D-Zahlungen mit Abschluss über TP_WMD_Pay, Non-3D-Zahlungen, Erstattungen, Stornos sowie Status- und BIN-Abfragen. Nur TRY.",
+      features: [
+        "3D Secure (TP_WMD_UCD / Pay)",
+        "Non-3D-Zahlungen",
+        "Ratenanzahl pro Zahlung",
+        "Erstattung und Storno",
+        "Statusabfragen",
+        "BIN-Abfrage",
+      ],
+    },
+    akbank: {
+      description:
+        "Die Sanal-POS-JSON-API der Akbank mit HMAC-SHA512-signierten Anfragen, signaturgeprüften 3D-Secure-Callbacks (3D_PAY), Erstattungen, Stornos und Abfragen des Bestellstatus.",
+      features: [
+        "3D Secure (3D_PAY)",
+        "Non-3D-Zahlungen",
+        "HMAC-SHA512-signierte Anfragen",
+        "Erstattung und Storno",
+        "Abfrage des Bestellstatus",
+        "Signaturgeprüfte Callbacks",
+      ],
+    },
+    sipay: {
+      description:
+        "Die ccpayment-API von Sipay mit Bearer-Token und einem AES-256-CBC-hash_key bei jeder Zahlung. 3D-Secure-Callbacks wird nur über ihren signierten hash_key vertraut.",
+      features: [
+        "Non-3D und 3D Secure",
+        "Vorautorisierung und Capture",
+        "BIN- und Ratenabfragen",
+        "Erstattung und Storno",
+        "Statusabfragen",
+        "TRY, USD, EUR, GBP",
+      ],
+    },
+    kuveytturk: {
+      description:
+        "KT Pay Gate von Kuveyt Türk mit einem HMAC-SHA512-hashData bei jeder Anfrage. Der unsignierte Callback wird bei der Bank bestätigt, bevor die Karte mit Provision belastet wird.",
+      features: [
+        "3D Secure",
+        "Von der Bank bestätigte Callbacks",
+        "Belastung mit Provision",
+        "Storno und Teilerstattung",
+        "Abfrage des Bestellstatus",
+        "TRY, USD, EUR",
+      ],
+    },
+    est: {
+      description:
+        "Ein Provider für das virtuelle POS-Terminal EST (Asseco), das fünf Banken gemeinsam nutzen: mit Hash-Version 3 signierte Formulare, alle vier 3D-Modelle und von der Bank bestätigte Zahlungen.",
+      features: [
+        "3D, 3D Pay, 3D Host, 3D Pay Hosting",
+        "Non-3D-Zahlungen (XML-API)",
+        "Mit Hash v3 geprüfte Callbacks",
+        "mdStatus-Kontrolle",
+        "Erstattung und Storno",
+        "Abfrage des Bestellstatus",
+      ],
+    },
+  },
+  banks: {
+    titleLine1: "Virtuelle POS der Banken,",
+    titleLine2: "dieselbe Schnittstelle.",
+    lead: "Sprechen Sie das virtuelle POS-Terminal einer Bank direkt an, ohne Zahlungsinstitut dazwischen, mit denselben Anfrage- und Ergebnistypen.",
+    akbankTagline: "Sanal POS · direkte Integration",
+    akbankDescription:
+      "Die Sanal-POS-JSON-API der Akbank mit HMAC-SHA512-signierten Anfragen, signaturgeprüften 3D-Secure-Callbacks (3D_PAY), Erstattungen, Stornos und Abfragen des Bestellstatus.",
+    highlights: [
+      { label: "HMAC-SHA512", desc: "Signierte Anfragen und Callbacks" },
+      { label: "2D und 3D Secure", desc: "Beide Abläufe werden unterstützt" },
+      { label: "Verifizierte Callbacks", desc: "3D-Ergebnisse mit Ihrem Schlüssel geprüft" },
+      { label: "Direkte API", desc: "Keine Middleware von Dritten" },
+    ],
+    viewDocs: "Akbank-Dokumentation",
+    roadmap: "Auf der Roadmap",
+    roadmapHint: "Scrollen Sie, um zu sehen, was als Nächstes kommt",
+    previous: "Vorherige Anbieter",
+    next: "Nächste Anbieter",
+    roadmapBanks: "Virtuelle POS der Banken",
+    roadmapInstitutions: "Zahlungsinstitute",
+    live: "Verfügbar",
+    beta: "Beta",
+    planned: "Geplant",
+  },
+  contributors: {
+    owner: "CODEOWNER",
+    titleLine1: "Möchten Sie mitmachen?",
+    titleLine2: "Bauen wir den nächsten Teil gemeinsam.",
+    lead: "Ein neuer Anbieter, eine klarere Anleitung, ein Test, der einen Fehler findet. Jeder Beitrag macht Better Payment für alle besser.",
+    guide: "Leitfaden für Beiträge lesen",
+    issues: "Ihr erstes Issue finden",
+    people: "Von unseren Mitwirkenden gebaut",
+    thanks: "Offen entwickelt. Gemeinsam verbessert.",
+    all: "Alle Mitwirkenden auf GitHub",
+    you: "Sie?",
+    join: "Ihr erster Beitrag beginnt hier",
+  },
+  blog: {
+    metaTitle: "Blog",
+    metaDescription:
+      "Anleitungen zur Integration von iyzico, PayTR, Parampos und virtuellen POS-Terminals von Banken mit Node.js: 3D Secure, Callbacks, Erstattungen und Fehlerbehandlung.",
+    titleLine1: "Zahlungen,",
+    titleLine2: "für Entwickler erklärt.",
+    lead: "Praxisnahe Anleitungen für Zahlungen in der Türkei mit Node.js: 3D Secure, Callbacks, Timeouts und Unterschiede zwischen den Anbietern.",
+    latest: "Neu",
+    allPosts: "Alle Beiträge",
+    toc: "Auf dieser Seite",
+    readMore: "Beitrag lesen",
+    minutes: "Min. Lesezeit",
+    updated: "Aktualisiert",
+    by: "Von",
+    moreTitle: "Weiterlesen",
+    rss: "RSS-Feed",
+    empty: "Noch keine Beiträge.",
+    cta: {
+      title: "Probieren Sie es in Ihrem Projekt aus",
+      lead: "Eine typisierte API für iyzico, PayTR, Sipay, Parampos und sieben Banken.",
+      docs: "Dokumentation lesen",
+      github: "Auf GitHub mit Stern markieren",
+    },
+  },
+  quickStart: {
+    titleLine1: "Startklar",
+    titleLine2: "in wenigen Minuten.",
+    lead: "Installieren Sie das Paket, konfigurieren Sie einen Anbieter und nehmen Sie Ihre erste 3D-Secure-Zahlung an. Keine Adapter, kein Glue-Code.",
+    steps: ["Paket installieren", "Anbieter konfigurieren", "3D-Secure-Zahlung starten"],
+    fullDocs: "Vollständige Dokumentation ansehen",
+  },
+  cta: {
+    titleLine1: "Schluss mit dem Neuschreiben",
+    titleLine2: "von Zahlungslogik.",
+    lead: "Ein Paket für iyzico, PayTR, Sipay, Parampos und sieben Banken, mit voller TypeScript-Unterstützung. Sie steigen von 3.x um? Lesen Sie",
+    whatsNew: "den Upgrade-Leitfaden",
+    readDocs: "Dokumentation lesen",
+    github: "Auf GitHub ansehen",
+  },
+  footer: {
+    tagline: "Eine einheitliche, typsichere Payment-Gateway-Bibliothek für Node.js, Edge-Runtimes und TypeScript.",
+    groups: {
+      product: "Produkt",
+      documentation: "Dokumentation",
+      providers: "Anbieter",
+      resources: "Ressourcen",
+    },
+    links: {
+      features: "Funktionen",
+      providers: "Anbieter",
+      quickStart: "Schnellstart",
+      docs: "Doku",
+      blog: "Blog",
+      introduction: "Einführung",
+      installation: "Installation",
+      configuration: "Konfiguration",
+      apiReference: "API-Referenz",
+      issues: "Issues",
+      whatsNew: "Umstieg von 3.x",
+      changelog: "Änderungsprotokoll",
+    },
+    license: "Veröffentlicht unter der MIT-Lizenz.",
+    builtWith: "Erstellt mit Next.js und Tailwind CSS",
+    designedWithPrefix: "Gestaltet mit ",
+    designedWithSuffix: "",
+  },
+  docs: {
+    fallbackNotice: "Diese Seite wurde noch nicht übersetzt, daher wird die englische Version angezeigt.",
+    apiReference: "Generierte API-Referenz öffnen (Englisch)",
+    betaNotice: {
+      title: "Sie sehen die Beta-Dokumentation",
+      install: "Installieren Sie die Beta mit",
+      link: "Zur stabilen Dokumentation",
+    },
+  },
+  fumadocs: {
+    displayName: "Deutsch",
+  },
+};
+
 /** Enabled languages with their own copy. A language may be added per key, not all at once. */
 const translations: Partial<Record<Locale, PartialDictionary>> = {
   tr,
+  de,
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {

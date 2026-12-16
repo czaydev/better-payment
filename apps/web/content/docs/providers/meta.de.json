@@ -1,0 +1,13 @@
+{
+  "title": "Anbieter",
+  "icon": "providers",
+  "pages": [
+    "---Zahlungsdienste---",
+    "iyzico",
+    "paytr",
+    "parampos",
+    "sipay",
+    "---Banken---",
+    "...../banks"
+  ]
+}

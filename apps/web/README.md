@@ -20,7 +20,7 @@ corepack pnpm --filter web dev --hostname localhost
 
 The package build supplies the workspace exports used by the app. Re-run it after changing package source. The web dev command generates the API reference and Markdown exports before starting Next.js; the first startup can take a little longer.
 
-Open [localhost:3000](http://localhost:3000). English uses `/` and `/docs`, Turkish uses `/tr` and `/tr/docs`. The language choice is remembered in a cookie, and a first visit may follow the browser's language. Use `/en` or `/en/docs` to explicitly select English; these redirect to the unprefixed URLs.
+Open [localhost:3000](http://localhost:3000). English uses `/` and `/docs`, Turkish uses `/tr` and `/tr/docs`, and German (partly translated) uses `/de` and `/de/docs`. The language choice is remembered in a cookie, and a first visit may follow the browser's language. Use `/en` or `/en/docs` to explicitly select English; these redirect to the unprefixed URLs.
 
 No payment-provider credentials or `.env` file are needed to preview the homepage and docs. The separate payment API uses [lib/payment.ts](lib/payment.ts), which expects `IYZICO_API_KEY` and `IYZICO_SECRET_KEY` when invoked, with an optional `IYZICO_BASE_URL`. Do not call it as a site smoke test or commit credentials. See the [payment configuration guide](content/docs/concepts/configuration.mdx) for payment integrations.
 
