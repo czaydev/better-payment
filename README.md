@@ -2,7 +2,7 @@
 
 > One type-safe API for Turkish payments, in Node.js and on the edge.
 
-Accept cards through iyzico, PayTR, Parampos, Sipay, Akbank, Kuveyt Türk, Garanti BBVA, Yapı Kredi, QNB,
+Accept cards through iyzico, PayTR, Parampos, Sipay, Akbank, Kuveyt Türk, Garanti BBVA, Yapı Kredi, QNB, Ziraat Katılım,
 VakıfBank, Albaraka Türk, Denizbank and the EST banks (İş Bankası, Ziraat, Halkbank, TEB, Şekerbank)
 with one config, one result shape and verified 3D Secure callbacks. Switch or add a provider without
 rewriting your checkout.
@@ -108,7 +108,7 @@ list and suggested customer messages.
 if (result.code === PaymentErrorCode.INSUFFICIENT_FUNDS) askForAnotherCard();
 ```
 
-For PayTR, Parampos, Sipay, Lidio, Akbank, Kuveyt Türk, Garanti BBVA, EST, QNB, VakıfBank and Denizbank, `paymentId` is your **order id**: the
+For PayTR, Parampos, Sipay, Lidio, Akbank, Kuveyt Türk, Garanti BBVA, EST, QNB, Ziraat Katılım, VakıfBank and Denizbank, `paymentId` is your **order id**: the
 `conversationId` you pass in, or an alphanumeric id generated for you. Pass
 this id to `refund`, `cancel` and `getPayment`.
 
@@ -132,6 +132,7 @@ this id to `refund`, `cancel` and `getPayment`.
 | VakıfBank    | ✓                         | ✓ MPI + VPOS (3DS)          |   ✓    | ✓ (same day)    |   —    |  —  | —                 |
 | Yapı Kredi   | ✓                         | ✓ Posnet OOS                |   ✓    | ✓ (same day)    |   ✓    |  —  | —                 |
 | QNB          | ✓                         | ✓ 3D Model / 3D Pay         |   ✓    | ✓ (next day)    |   ✓    |  —  | —                 |
+| Ziraat Katılım | ✓                      | ✓ 3D Model / 3D Pay         |   ✓    | ✓               |   ✓    |  —  | —                 |
 
 ¹ İş Bankası, Ziraat Bankası, Halkbank, TEB, Şekerbank, Akbank's older virtual POS and
 Halkbank Macedonia, with `est({ bank })`.
@@ -184,6 +185,9 @@ Halkbank Macedonia, with `est({ bank })`.
   `completeThreeDSPayment(callbackBody, { orderId, amount, currency })`; `3D_PAY` and
   GarantiPay are checked with an order inquiry. An unsigned callback is only ever a
   failure, without ids.
+- **Ziraat Katılım:** the same PayFor flow as QNB, with Ziraat Katılım's own callback hash,
+  which cannot tell `OrderId` from `ResponseRnd`. Complete it in your own route with the
+  order from your records: `completeThreeDSPayment(callbackBody, { orderId, amount })`.
 - **PayTR:** `callbackUrl` is only where the customer's browser returns. The
   result is sent to the **notification URL** set in the PayTR panel. Point it at
   `/api/pay/paytr/callback`; the handler verifies the notification and replies
