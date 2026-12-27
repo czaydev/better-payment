@@ -339,6 +339,7 @@ export class BetterPaymentClient {
   readonly parampos: ProviderClient;
   readonly kuveytturk: ProviderClient;
   readonly sipay: ProviderClient;
+  readonly lidio: ProviderClient;
   readonly denizbank: ProviderClient;
   readonly albaraka: ProviderClient;
   readonly vakifbank: ProviderClient;
@@ -346,6 +347,8 @@ export class BetterPaymentClient {
   readonly qnb: ProviderClient;
   readonly qnbpay: ProviderClient;
   readonly garanti: ProviderClient;
+  readonly mokaunited: ProviderClient;
+  readonly ziraatkatilim: ProviderClient;
   /** The in-memory test provider (`MockProvider` from `better-payment/testing`) */
   readonly mock: ProviderClient;
 
@@ -356,6 +359,7 @@ export class BetterPaymentClient {
     this.parampos = new ProviderClient(ProviderType.PARAMPOS, config);
     this.kuveytturk = new ProviderClient(ProviderType.KUVEYTTURK, config);
     this.sipay = new ProviderClient(ProviderType.SIPAY, config);
+    this.lidio = new ProviderClient(ProviderType.LIDIO, config);
     this.denizbank = new ProviderClient(ProviderType.DENIZBANK, config);
     this.albaraka = new ProviderClient(ProviderType.ALBARAKA, config);
     this.vakifbank = new ProviderClient(ProviderType.VAKIFBANK, config);
@@ -363,6 +367,8 @@ export class BetterPaymentClient {
     this.qnb = new ProviderClient(ProviderType.QNB, config);
     this.qnbpay = new ProviderClient(ProviderType.QNBPAY, config);
     this.garanti = new ProviderClient(ProviderType.GARANTI, config);
+    this.mokaunited = new ProviderClient(ProviderType.MOKAUNITED, config);
+    this.ziraatkatilim = new ProviderClient(ProviderType.ZIRAATKATILIM, config);
     this.mock = new ProviderClient(ProviderType.MOCK, config);
   }
 

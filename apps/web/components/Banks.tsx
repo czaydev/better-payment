@@ -43,6 +43,7 @@ const banks: RouteItem[] = [
   { name: "Garanti BBVA", logo: "/brand/banks/garanti-bbva.svg", w: 389, h: 69, since: "0.12.0" },
   { name: "Yapı Kredi", logo: "/brand/banks/yapi-kredi.svg", w: 146, h: 26, since: "0.12.0" },
   { name: "QNB", logo: "/brand/banks/qnb.svg", w: 1550, h: 452, since: "0.12.0" },
+  { name: "Ziraat Katılım", since: "0.12.0" },
   { name: "DenizBank", logo: "/brand/banks/denizbank.svg", w: 183, h: 32, since: "0.12.0" },
   { name: "VakıfBank", logo: "/brand/banks/vakifbank.svg", w: 529, h: 64, since: "0.12.0" },
 ];
@@ -50,9 +51,9 @@ const banks: RouteItem[] = [
 const institutions: RouteItem[] = [
   { name: "Sipay", logo: "/brand/institutions/sipay.svg", w: 140, h: 68, live: true },
   { name: "QNBpay", since: "0.12.0" },
-  { name: "Moka United", logo: "/brand/institutions/moka-united.svg", w: 196, h: 80, tall: true, issue: 40 },
+  { name: "Moka United", logo: "/brand/institutions/moka-united.svg", w: 196, h: 80, tall: true, since: "0.12.0" },
   { name: "Papara", logo: "/brand/institutions/papara.png", w: 1280, h: 354, issue: 40 },
-  { name: "Lidio", logo: "/brand/institutions/lidio.svg", w: 197, h: 91, tall: true, issue: 40 },
+  { name: "Lidio", logo: "/brand/institutions/lidio.svg", w: 197, h: 91, tall: true, since: "0.12.0" },
 ];
 
 const ISSUES = "https://github.com/czaydev/better-payment/issues";

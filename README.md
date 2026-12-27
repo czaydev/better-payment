@@ -2,7 +2,7 @@
 
 > One type-safe API for Turkish payments, in Node.js and on the edge.
 
-Accept cards through iyzico, PayTR, Parampos, Sipay, Akbank, Kuveyt Türk, Garanti BBVA, Yapı Kredi, QNB,
+Accept cards through iyzico, PayTR, Parampos, Sipay, Akbank, Kuveyt Türk, Garanti BBVA, Yapı Kredi, QNB, Ziraat Katılım,
 VakıfBank, Albaraka Türk, Denizbank and the EST banks (İş Bankası, Ziraat, Halkbank, TEB, Şekerbank)
 with one config, one result shape and verified 3D Secure callbacks. Switch or add a provider without
 rewriting your checkout.
@@ -108,7 +108,7 @@ list and suggested customer messages.
 if (result.code === PaymentErrorCode.INSUFFICIENT_FUNDS) askForAnotherCard();
 ```
 
-For PayTR, Parampos, Sipay, Akbank, Kuveyt Türk, Garanti BBVA, EST, QNB, VakıfBank and Denizbank, `paymentId` is your **order id**: the
+For PayTR, Parampos, Sipay, Lidio, Akbank, Kuveyt Türk, Garanti BBVA, EST, QNB, Ziraat Katılım, VakıfBank and Denizbank, `paymentId` is your **order id**: the
 `conversationId` you pass in, or an alphanumeric id generated for you. Pass
 this id to `refund`, `cancel` and `getPayment`.
 
@@ -121,6 +121,8 @@ this id to `refund`, `cancel` and `getPayment`.
 | Parampos     | ✓ (TRY)                   | ✓ `TP_WMD_UCD`/`TP_WMD_Pay` |   ✓    | ✓               |   ✓    |  ✓  | ✓ (account rates) |
 | Sipay        | ✓ (needs non-3D approval) | ✓ paySmart3D                |   ✓    | ✓ (refund)      |   ✓    |  ✓  | ✓ (account rates) |
 | QNBpay ³     | ✓ (needs non-3D approval) | ✓ paySmart3D                |   ✓    | ✓ (refund)      |   ✓    |  ✓  | ✓ (account rates) |
+| Moka United  | ✓ (needs non-3D approval) | ✓ DoDirectPaymentThreeD     |   ✓    | ✓ (same day)    |   ✓    |  ✓  | ✓ (account rates) |
+| Lidio        | ✓                         | ✓ ProcessPayment            |   ✓    | ✓ (same day)    |   ✓    |  ✓  | ✓ (account rates) |
 | Akbank       | ✓                         | ✓ 3D_PAY                    |   ✓    | ✓               |   ✓    |  —  | —                 |
 | Kuveyt Türk  | —                         | ✓ KT Pay Gate               |   ✓    | ✓ (same day)    |   ✓    |  —  | —                 |
 | Garanti BBVA | ✓                         | ✓ 3D / 3D_PAY / GarantiPay  |   ✓    | ✓ (same day)    |   ✓    |  —  | —                 |
@@ -130,6 +132,7 @@ this id to `refund`, `cancel` and `getPayment`.
 | VakıfBank    | ✓                         | ✓ MPI + VPOS (3DS)          |   ✓    | ✓ (same day)    |   —    |  —  | —                 |
 | Yapı Kredi   | ✓                         | ✓ Posnet OOS                |   ✓    | ✓ (same day)    |   ✓    |  —  | —                 |
 | QNB          | ✓                         | ✓ 3D Model / 3D Pay         |   ✓    | ✓ (next day)    |   ✓    |  —  | —                 |
+| Ziraat Katılım | ✓                      | ✓ 3D Model / 3D Pay         |   ✓    | ✓               |   ✓    |  —  | —                 |
 
 ¹ İş Bankası, Ziraat Bankası, Halkbank, TEB, Şekerbank, Akbank's older virtual POS and
 Halkbank Macedonia, with `est({ bank })`.
@@ -149,6 +152,13 @@ Halkbank Macedonia, with `est({ bank })`.
 - **Sipay:** Sipay POSTs to your `callbackUrl` (or `failUrl`). The callback's
   `hash_key` is decrypted with your app secret; its signed status, invoice id and
   order id decide the result, and the other fields are not trusted.
+- **Moka United:** Moka United POSTs `hashValue` = SHA-256(CodeForHash + "T"/"F"), where
+  CodeForHash is the secret `initThreeDSPayment()` returned for the order (you keep it). A "T"
+  is then confirmed with the payment detail query.
+- **Lidio:** Lidio sends the browser back to your `callbackUrl` with the result in the
+  query string. Complete it in that route with the order from your records,
+  `completeThreeDSPayment(query, { orderId, amount, currency, customer })`: the `Hash`
+  is verified, the order and amount must be yours, then `FinishPaymentProcess` charges.
 - **EST:** the bank POSTs to your `callbackUrl`. The hash (ver3) is verified, then the
   result is confirmed with the bank: `3d` and `3d_host` only authenticate the card and
   charge it with the XML API, `3d_pay` / `3d_pay_hosting` are checked with an order
@@ -175,12 +185,15 @@ Halkbank Macedonia, with `est({ bank })`.
   `completeThreeDSPayment(callbackBody, { orderId, amount, currency })`; `3D_PAY` and
   GarantiPay are checked with an order inquiry. An unsigned callback is only ever a
   failure, without ids.
+- **Ziraat Katılım:** the same PayFor flow as QNB, with Ziraat Katılım's own callback hash,
+  which cannot tell `OrderId` from `ResponseRnd`. Complete it in your own route with the
+  order from your records: `completeThreeDSPayment(callbackBody, { orderId, amount })`.
 - **PayTR:** `callbackUrl` is only where the customer's browser returns. The
   result is sent to the **notification URL** set in the PayTR panel. Point it at
   `/api/pay/paytr/callback`; the handler verifies the notification and replies
   `OK`.
 
-Pre-authorization (block now, charge later) works on iyzico, Parampos, Sipay, Akbank and Albaraka Türk:
+Pre-authorization (block now, charge later) works on iyzico, Parampos, Sipay, Lidio, Akbank and Albaraka Türk:
 `authorize()` / `initThreeDSAuthorize()`, then `capture({ paymentId, amount, ip })` or
 `voidAuthorization({ paymentId, ip })`. See the
 [pre-authorization guide](https://better-payment.czaylabs.com/docs/payments/pre-authorization).

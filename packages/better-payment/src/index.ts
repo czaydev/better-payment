@@ -168,6 +168,12 @@ export type { ParamposConfig } from './providers/parampos';
 export type { Parampos3DSCallbackData } from './providers/parampos/types';
 export { KuveytTurk, kuveytturk } from './providers/kuveytturk';
 export type { KuveytTurkConfig, KuveytTurk3DCallbackData } from './providers/kuveytturk/types';
+export { Lidio, lidio, lidioPaymentStatus } from './providers/lidio';
+export type {
+  LidioConfig,
+  Lidio3DCallbackData,
+  LidioCompleteContext,
+} from './providers/lidio/types';
 export { Albaraka, albaraka } from './providers/albaraka';
 export type {
   AlbarakaConfig,
@@ -176,6 +182,13 @@ export type {
 } from './providers/albaraka/types';
 export { Sipay, sipay, qnbpay } from './providers/sipay';
 export type { SipayConfig, Sipay3DCallbackData, SipayBrand } from './providers/sipay/types';
+export { MokaUnited, mokaUnited, mokaUnitedPaymentStatus } from './providers/mokaunited';
+export type {
+  MokaUnitedConfig,
+  MokaUnited3DCallbackData,
+  MokaUnitedCompleteContext,
+  MokaUnitedThreeDSInitResponse,
+} from './providers/mokaunited/types';
 export { Est, est } from './providers/est';
 export type {
   EstConfig,
@@ -195,8 +208,13 @@ export type {
   YapiKrediCallbackFields,
   YapiKrediCompleteRequest,
 } from './providers/yapikredi/types';
-export { Qnb, qnb } from './providers/qnb';
-export type { QnbConfig, Qnb3DCallbackData } from './providers/qnb/types';
+export { Qnb, qnb, ZiraatKatilim, ziraatKatilim } from './providers/qnb';
+export type {
+  QnbConfig,
+  Qnb3DCallbackData,
+  QnbCompleteContext,
+  ZiraatKatilimConfig,
+} from './providers/qnb/types';
 export type { QnbSecureType } from './providers/qnb/utils';
 export { Garanti, garanti } from './providers/garanti';
 export type {
