@@ -6,6 +6,15 @@ earlier `1.x`–`3.x` releases are superseded and should not be used (see "Why t
 Upgrading from `3.x`? Read the migration guide:
 https://better-payment.czaylabs.com/docs/whats-new
 
+## 0.13.0-beta.1
+
+### Added
+
+- Add the Lidio provider (REST API): non-3D and 3D Secure payments with the return hash checked and FinishPaymentProcess for the order from your records, pre-authorization, cancel, refunds, status queries, BIN and installment queries Thanks to @sizinajans.
+- Add the Moka United provider: non-3D and 3D Secure payments (the callback checked against the payment's CodeForHash and confirmed with the payment detail query), cancel, refund requests, status, pre-authorization and capture, and BIN and installment queries Thanks to @sizinajans.
+- QNB's `completeThreeDSPayment()` takes the order from your records as a separate second argument (`{ orderId, amount }`, never read from the callback body). A callback for another order than `orderId` is rejected, 3D Pay checks the bank's amount against `amount` when given, and on a timeout the result no longer carries the callback's order id unless you pass `orderId` Thanks to @sizinajans.
+- Add the Ziraat Katılım provider on the PayFor platform shared with QNB: non-3D sale, 3D Secure (3D Model and 3D Pay) with Ziraat Katılım's callback hash, refund, cancel and order inquiry Thanks to @sizinajans.
+
 ## 0.13.0-beta.0
 
 ### Added
