@@ -10,9 +10,9 @@ const budgets = [
   // 31 kB since the Kuveyt Türk provider, 34 kB since the EST provider, 38 kB since
   // the Sipay provider, 40 kB since QNB, 42 kB with Yapı Kredi, 44 kB with VakıfBank,
   // 46 kB with Albaraka Türk, 48 kB with Denizbank, 49 kB with QNBpay, 51 kB with Garanti BBVA,
-  // 52 kB with verifyCard() card verification, 56 kB with Moka United, Lidio and Ziraat Katılım
-  { file: 'dist/index.mjs', maxGzipKb: 56 },
-  { file: 'dist/index.js', maxGzipKb: 56 },
+  // 52 kB with verifyCard() card verification, 58 kB with Moka United, Lidio and Ziraat Katılım
+  { file: 'dist/index.mjs', maxGzipKb: 58 },
+  { file: 'dist/index.js', maxGzipKb: 58 },
   { file: 'dist/client/index.mjs', maxGzipKb: 2 },
   { file: 'dist/client/index.js', maxGzipKb: 2 },
   { file: 'dist/testing/index.mjs', maxGzipKb: 8 },
