@@ -426,6 +426,7 @@ IYZICO_SANDBOX_API_KEY=... IYZICO_SANDBOX_SECRET_KEY=... pnpm test:sandbox
 | Sipay     | `SIPAY_SANDBOX_APP_ID`, `SIPAY_SANDBOX_APP_SECRET`, `SIPAY_SANDBOX_MERCHANT_KEY` (Sipay dokümanındaki ortak test üye işyeri kullanılabilir) | `SIPAY_SANDBOX_CARD_*` (varsayılan: Sipay test kartı `4508034508034509`) |
 | QNBpay    | `QNBPAY_SANDBOX_APP_ID`, `QNBPAY_SANDBOX_APP_SECRET`, `QNBPAY_SANDBOX_MERCHANT_KEY` (test üye işyeri talep üzerine verilir) | `QNBPAY_SANDBOX_CARD_*` |
 | Moka United | `MOKAUNITED_SANDBOX_DEALER_CODE`, `MOKAUNITED_SANDBOX_USERNAME`, `MOKAUNITED_SANDBOX_PASSWORD` (test bayisi talep üzerine verilir) | `MOKAUNITED_SANDBOX_CARD_*` (varsayılan: Moka United test kartı `5127541122223332`) |
+| Lidio     | `LIDIO_SANDBOX_MERCHANT_CODE`, `LIDIO_SANDBOX_API_KEY`, `LIDIO_SANDBOX_MERCHANT_KEY` (test üye işyeri Lidio müşterilerine verilir) | `LIDIO_SANDBOX_CARD_*` (varsayılan: Lidio test kartı `5549602257210013`) |
 | EST       | `EST_SANDBOX_CLIENT_ID`, `EST_SANDBOX_USERNAME`, `EST_SANDBOX_PASSWORD`, `EST_SANDBOX_STORE_KEY` | `EST_SANDBOX_BANK` (varsayılan `isbank`), `EST_SANDBOX_CARD_*` |
 
 Kart değişkenleri: `<PREFIX>_CARD_NUMBER`, `<PREFIX>_CARD_EXPIRE_MONTH`,
