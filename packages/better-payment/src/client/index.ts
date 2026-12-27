@@ -346,6 +346,7 @@ export class BetterPaymentClient {
   readonly qnb: ProviderClient;
   readonly qnbpay: ProviderClient;
   readonly garanti: ProviderClient;
+  readonly mokaunited: ProviderClient;
   /** The in-memory test provider (`MockProvider` from `better-payment/testing`) */
   readonly mock: ProviderClient;
 
@@ -363,6 +364,7 @@ export class BetterPaymentClient {
     this.qnb = new ProviderClient(ProviderType.QNB, config);
     this.qnbpay = new ProviderClient(ProviderType.QNBPAY, config);
     this.garanti = new ProviderClient(ProviderType.GARANTI, config);
+    this.mokaunited = new ProviderClient(ProviderType.MOKAUNITED, config);
     this.mock = new ProviderClient(ProviderType.MOCK, config);
   }
 
