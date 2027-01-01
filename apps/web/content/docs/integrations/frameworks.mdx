@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: Framework adapters for Next.js, React Router, Express, Fastify, Hono, Elysia, Node.js and edge runtimes.
+description: Framework adapters for Next.js, React Router, SvelteKit, Express, Fastify, Hono, Elysia, Node.js and edge runtimes.
 ---
 
 Each adapter is a separate import and has no dependencies, so you only load the one you use.
@@ -9,6 +9,7 @@ Each adapter is a separate import and has no dependencies, so you only load the 
 | --- | --- | --- |
 | [Next.js](/docs/integrations/nextjs) | `better-payment/next` | `toNextJsHandler` |
 | [React Router](/docs/integrations/react-router) | `better-payment/react-router` | `toReactRouterHandler` |
+| [SvelteKit](/docs/integrations/sveltekit) | `better-payment/sveltekit` | `toSvelteKitHandler` |
 | [Express](/docs/integrations/express) | `better-payment/express` | `toExpressHandler` |
 | [Fastify](/docs/integrations/fastify) | `better-payment/fastify` | `toFastifyPlugin` |
 | [Hono](/docs/integrations/hono) | `better-payment/hono` | `toHonoHandler` |
@@ -107,6 +108,20 @@ export const { loader, action } = toReactRouterHandler(getBetterPayment);
 
 A splat resource route (`api.pay.$.ts` matches everything under `/api/pay`) with no default export: GET requests go to `loader`, POST requests (bank callbacks included) to `action`. The same code works in Remix v2. With `routes.ts` config, register it as `route('api/pay/*', 'routes/api.pay.$.ts')`.
 
+## SvelteKit
+
+```typescript
+// src/routes/api/pay/[...path]/+server.ts
+import { toSvelteKitHandler } from 'better-payment/sveltekit';
+import { getBetterPayment } from '../../../../lib/payment.server';
+
+export const { GET, POST } = toSvelteKitHandler(getBetterPayment);
+```
+
+SvelteKit passes a standard web `Request`, so the adapter has no SvelteKit runtime dependency. The catch-all server route handles both application requests and form-urlencoded callbacks from banks.
+
+In production, SvelteKit rejects cross-origin form POSTs, and that includes bank callbacks. See [Allow the callbacks through the CSRF check](/docs/integrations/sveltekit#5-allow-the-callbacks-through-the-csrf-check).
+
 ## Plain Node.js
 
 ```typescript
@@ -133,7 +148,7 @@ app.all('/api/pay/*path', toExpressHandler(getPayment));
 
 <Since version="0.8.1" />
 
-The Express, Node.js and fetch-based adapters read at most 1 MiB of a request body and answer `413` for larger ones. Bank callbacks are a few kB. Change the limit with `maxBodySize` (in bytes) on `toExpressHandler`, `toNodeHandler` or `toFetchHandler`:
+The Express, Node.js and fetch-based adapters read at most 1 MiB of a request body and answer `413` for larger ones. Bank callbacks are a few kB. Change the limit with `maxBodySize` (in bytes) on `toExpressHandler`, `toNodeHandler`, `toFetchHandler` or `toSvelteKitHandler`:
 
 ```typescript
 app.all('/api/pay/*path', toExpressHandler(payment, { maxBodySize: 64 * 1024 }));

@@ -1,6 +1,6 @@
 ---
 title: Genel bakış
-description: Next.js, React Router, Express, Fastify, Hono, Elysia, Node.js ve edge ortamları için framework adapter'ları.
+description: Next.js, React Router, SvelteKit, Express, Fastify, Hono, Elysia, Node.js ve edge ortamları için framework adapter'ları.
 ---
 
 Her adapter ayrı bir import'tur ve hiç bağımlılığı yoktur; yalnızca kullandığınız yüklenir.
@@ -9,6 +9,7 @@ Her adapter ayrı bir import'tur ve hiç bağımlılığı yoktur; yalnızca kul
 | --- | --- | --- |
 | [Next.js](/docs/integrations/nextjs) | `better-payment/next` | `toNextJsHandler` |
 | [React Router](/docs/integrations/react-router) | `better-payment/react-router` | `toReactRouterHandler` |
+| [SvelteKit](/docs/integrations/sveltekit) | `better-payment/sveltekit` | `toSvelteKitHandler` |
 | [Express](/docs/integrations/express) | `better-payment/express` | `toExpressHandler` |
 | [Fastify](/docs/integrations/fastify) | `better-payment/fastify` | `toFastifyPlugin` |
 | [Hono](/docs/integrations/hono) | `better-payment/hono` | `toHonoHandler` |
@@ -107,6 +108,20 @@ export const { loader, action } = toReactRouterHandler(getBetterPayment);
 
 Default export'u olmayan bir splat resource route'tur (`api.pay.$.ts`, `/api/pay` altındaki her şeyi yakalar): GET istekleri `loader`'a, POST istekleri (banka callback'leri dahil) `action`'a gider. Aynı kod Remix v2'de de çalışır. `routes.ts` yapılandırması kullanıyorsanız `route('api/pay/*', 'routes/api.pay.$.ts')` olarak kaydedin.
 
+## SvelteKit
+
+```typescript
+// src/routes/api/pay/[...path]/+server.ts
+import { toSvelteKitHandler } from 'better-payment/sveltekit';
+import { getBetterPayment } from '../../../../lib/payment.server';
+
+export const { GET, POST } = toSvelteKitHandler(getBetterPayment);
+```
+
+SvelteKit standart bir web `Request` nesnesi ilettiği için adapter'ın SvelteKit çalışma zamanı bağımlılığı yoktur. Catch-all server route hem uygulama isteklerini hem de bankalardan gelen form-urlencoded callback'leri işler.
+
+SvelteKit production ortamında farklı origin'den gelen form POST isteklerini reddeder; banka callback'leri de buna dahildir. [Callback'lere CSRF kontrolünde izin verin](/docs/integrations/sveltekit#5-allow-the-callbacks-through-the-csrf-check) bölümüne bakın.
+
 ## Düz Node.js [#plain-nodejs]
 
 ```typescript
@@ -133,7 +148,7 @@ app.all('/api/pay/*path', toExpressHandler(getPayment));
 
 <Since version="0.8.1" />
 
-Express, Node.js ve fetch tabanlı adapter'lar bir istek gövdesinin en fazla 1 MiB'ını okur ve daha büyükleri için `413` döner. Banka callback'leri birkaç kB'tır. Sınırı `toExpressHandler`, `toNodeHandler` veya `toFetchHandler` üzerinde `maxBodySize` (bayt) ile değiştirin:
+Express, Node.js ve fetch tabanlı adapter'lar bir istek gövdesinin en fazla 1 MiB'ını okur ve daha büyükleri için `413` döner. Banka callback'leri birkaç kB'tır. Sınırı `toExpressHandler`, `toNodeHandler`, `toFetchHandler` veya `toSvelteKitHandler` üzerinde `maxBodySize` (bayt) ile değiştirin:
 
 ```typescript
 app.all('/api/pay/*path', toExpressHandler(payment, { maxBodySize: 64 * 1024 }));

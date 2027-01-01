@@ -1,0 +1,106 @@
+---
+title: SvelteKit
+description: Better Payment'i bir SvelteKit catch-all sunucu route'undan sunun.
+---
+
+<Since version="0.13.0" />
+
+`better-payment/sveltekit`, bir catch-all sunucu route'u için `GET` ve `POST` handler'larını döndürür.
+
+## 1. Ödeme örneğini oluşturun [#1-create-the-payment-instance]
+
+```typescript
+// src/lib/payment.server.ts
+import { betterPayment, iyzico } from 'better-payment';
+
+const createPayment = () =>
+  betterPayment({
+    mode: process.env.NODE_ENV === 'production' ? 'production' : 'sandbox',
+    providers: {
+      iyzico: iyzico({
+        apiKey: process.env.IYZICO_API_KEY!,
+        secretKey: process.env.IYZICO_SECRET_KEY!,
+      }),
+    },
+    handler: {
+      onCallback: async (result) => markOrder(result.paymentId, result.status),
+      callbackRedirect: (result) => `/orders/${result.paymentId}?payment=${result.status}`,
+    },
+  });
+
+let instance: ReturnType<typeof createPayment> | undefined;
+
+export const getBetterPayment = () => (instance ??= createPayment());
+```
+
+`.server.ts` uzantısı modülü ve anahtarlarınızı tarayıcı paketinin dışında tutar. Örneği bir fonksiyon içinde oluşturmak, build'in ortam değişkenlerine ihtiyaç duymamasını sağlar.
+
+`vite dev`, `.env` dosyasını `process.env`'e yüklemez. Geliştirme ortamında değişkenleri kabuğunuzda tanımlayın ya da SvelteKit'ten okuyun: SvelteKit 2'de `$env/dynamic/private`, SvelteKit 3'te `$app/env/private` (önce `src/env.ts` içinde bildirin).
+
+## 2. Sunucu route'unu ekleyin [#2-add-the-server-route]
+
+```typescript
+// src/routes/api/pay/[...path]/+server.ts
+import { toSvelteKitHandler } from 'better-payment/sveltekit';
+import { getBetterPayment } from '../../../../lib/payment.server';
+
+export const { GET, POST } = toSvelteKitHandler(getBetterPayment);
+```
+
+`[...path]`, `/api/pay` altındaki her şeyi yakalar: frontend'inizden gelen istekleri ve bankaların callback'lerini.
+
+## 3. Ödeme başlatın [#3-start-a-payment]
+
+Route'lar `/api/pay` altında sunulur, frontend onları doğrudan çağırır:
+
+```typescript
+const res = await fetch('/api/pay/iyzico/payment/init-3ds', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(paymentRequest),
+});
+```
+
+[Tipli istemci](/docs/integrations/nextjs#3-start-a-payment-from-the-frontend) (`better-payment/client`) aynı route'ları sarmalar.
+
+## 4. Callback adresleri [#4-callback-urls]
+
+`callbackUrl`'i `https://siteniz.com/api/pay/<provider>/payment/complete-3ds` olarak ayarlayın. Handler callback'i doğrular, `onCallback`'i çağırır ve müşteriyi `callbackRedirect` ile yönlendirir.
+
+PayTR için PayTR panelindeki **bildirim URL'ini** `https://siteniz.com/api/pay/paytr/callback` olarak ayarlayın.
+
+## 5. Callback'lere CSRF kontrolünde izin verin [#5-allow-the-callbacks-through-the-csrf-check]
+
+SvelteKit production ortamında, `Origin` başlığı kendi sitenize ait olmayan ve `csrf.trustedOrigins` listesinde bulunmayan form-urlencoded POST isteklerine 403 döner. Banka callback'leri bu tür isteklerdir.
+
+Callback'i müşterinin tarayıcısı gönderiyorsa (3D Secure), gönderen sayfanın origin'ini tam olarak ekleyin:
+
+```typescript
+// vite.config.ts (SvelteKit 3)
+sveltekit({
+  csrf: { trustedOrigins: ['https://provider.example'] },
+});
+```
+
+SvelteKit 2'de bu seçenek `svelte.config.js` içindeki `kit.csrf.trustedOrigins`'dir.
+
+PayTR'ninki gibi sunucudan sunucuya gelen bildirimlerde `Origin` başlığı yoktur; bu yüzden hiçbir origin onlarla eşleşmez. Bunlar için `trustedOrigins: ['*']` gerekir ve bu, kontrolü bütün uygulama için kapatır. Better Payment callback'leri kendisi doğrular; diğer route'larınız için kontrolü bir hook'ta sürdürün:
+
+```typescript
+// src/hooks.server.ts
+import type { Handle } from '@sveltejs/kit';
+
+export const handle: Handle = async ({ event, resolve }) => {
+  const { request, url } = event;
+  const safe = ['GET', 'HEAD', 'OPTIONS'].includes(request.method);
+  // Other content types, such as JSON, need a CORS preflight before a browser sends them
+  const type = request.headers.get('content-type');
+  const form =
+    !type || /^(application\/x-www-form-urlencoded|multipart\/form-data|text\/(plain|ping))/i.test(type.trim());
+  const sameOrigin = request.headers.get('origin') === url.origin;
+  if (!safe && form && !sameOrigin && !url.pathname.startsWith('/api/pay/')) {
+    return new Response('Cross-site requests are forbidden', { status: 403 });
+  }
+  return resolve(event);
+};
+```
