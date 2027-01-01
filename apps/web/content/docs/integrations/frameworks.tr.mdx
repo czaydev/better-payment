@@ -1,6 +1,6 @@
 ---
 title: Genel bakış
-description: Next.js, React Router, Express, Fastify, Hono, Elysia, Node.js ve edge ortamları için framework adapter'ları.
+description: Next.js, React Router, Nuxt, Express, Fastify, Hono, Elysia, Node.js ve edge ortamları için framework adapter'ları.
 ---
 
 Her adapter ayrı bir import'tur ve hiç bağımlılığı yoktur; yalnızca kullandığınız yüklenir.
@@ -9,6 +9,7 @@ Her adapter ayrı bir import'tur ve hiç bağımlılığı yoktur; yalnızca kul
 | --- | --- | --- |
 | [Next.js](/docs/integrations/nextjs) | `better-payment/next` | `toNextJsHandler` |
 | [React Router](/docs/integrations/react-router) | `better-payment/react-router` | `toReactRouterHandler` |
+| [Nuxt, Nitro](/docs/integrations/nuxt) | `better-payment/nuxt` | `toH3Handler` |
 | [Express](/docs/integrations/express) | `better-payment/express` | `toExpressHandler` |
 | [Fastify](/docs/integrations/fastify) | `better-payment/fastify` | `toFastifyPlugin` |
 | [Hono](/docs/integrations/hono) | `better-payment/hono` | `toHonoHandler` |
@@ -107,6 +108,18 @@ export const { loader, action } = toReactRouterHandler(getBetterPayment);
 
 Default export'u olmayan bir splat resource route'tur (`api.pay.$.ts`, `/api/pay` altındaki her şeyi yakalar): GET istekleri `loader`'a, POST istekleri (banka callback'leri dahil) `action`'a gider. Aynı kod Remix v2'de de çalışır. `routes.ts` yapılandırması kullanıyorsanız `route('api/pay/*', 'routes/api.pay.$.ts')` olarak kaydedin.
 
+## Nuxt / Nitro
+
+```typescript
+// server/api/pay/[...path].ts
+import { toH3Handler } from 'better-payment/nuxt';
+import { getBetterPayment } from '~~/server/utils/payment';
+
+export default toH3Handler(getBetterPayment);
+```
+
+Adapter, Nitro'nun h3 event'i için standart bir web `Response` döndürür. h3 v2'nin `event.req` yapısını ve Node.js üzerinde çalışan event'ler dahil h3 v1'i, h3'ü uygulamanızın paketine dahil etmeden destekler.
+
 ## Düz Node.js [#plain-nodejs]
 
 ```typescript
@@ -133,7 +146,7 @@ app.all('/api/pay/*path', toExpressHandler(getPayment));
 
 <Since version="0.8.1" />
 
-Express, Node.js ve fetch tabanlı adapter'lar bir istek gövdesinin en fazla 1 MiB'ını okur ve daha büyükleri için `413` döner. Banka callback'leri birkaç kB'tır. Sınırı `toExpressHandler`, `toNodeHandler` veya `toFetchHandler` üzerinde `maxBodySize` (bayt) ile değiştirin:
+Express, Node.js ve fetch tabanlı adapter'lar bir istek gövdesinin en fazla 1 MiB'ını okur ve daha büyükleri için `413` döner. Banka callback'leri birkaç kB'tır. Sınırı `toExpressHandler`, `toNodeHandler`, `toFetchHandler` veya `toH3Handler` üzerinde `maxBodySize` (bayt) ile değiştirin:
 
 ```typescript
 app.all('/api/pay/*path', toExpressHandler(payment, { maxBodySize: 64 * 1024 }));

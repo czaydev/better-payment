@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: Framework adapters for Next.js, React Router, Express, Fastify, Hono, Elysia, Node.js and edge runtimes.
+description: Framework adapters for Next.js, React Router, Nuxt, Express, Fastify, Hono, Elysia, Node.js and edge runtimes.
 ---
 
 Each adapter is a separate import and has no dependencies, so you only load the one you use.
@@ -9,6 +9,7 @@ Each adapter is a separate import and has no dependencies, so you only load the 
 | --- | --- | --- |
 | [Next.js](/docs/integrations/nextjs) | `better-payment/next` | `toNextJsHandler` |
 | [React Router](/docs/integrations/react-router) | `better-payment/react-router` | `toReactRouterHandler` |
+| [Nuxt, Nitro](/docs/integrations/nuxt) | `better-payment/nuxt` | `toH3Handler` |
 | [Express](/docs/integrations/express) | `better-payment/express` | `toExpressHandler` |
 | [Fastify](/docs/integrations/fastify) | `better-payment/fastify` | `toFastifyPlugin` |
 | [Hono](/docs/integrations/hono) | `better-payment/hono` | `toHonoHandler` |
@@ -107,6 +108,18 @@ export const { loader, action } = toReactRouterHandler(getBetterPayment);
 
 A splat resource route (`api.pay.$.ts` matches everything under `/api/pay`) with no default export: GET requests go to `loader`, POST requests (bank callbacks included) to `action`. The same code works in Remix v2. With `routes.ts` config, register it as `route('api/pay/*', 'routes/api.pay.$.ts')`.
 
+## Nuxt / Nitro
+
+```typescript
+// server/api/pay/[...path].ts
+import { toH3Handler } from 'better-payment/nuxt';
+import { getBetterPayment } from '~~/server/utils/payment';
+
+export default toH3Handler(getBetterPayment);
+```
+
+The adapter returns a standard web `Response` for Nitro's h3 event. It supports h3 v2's `event.req` and h3 v1, including Node-hosted events, without bundling h3 into your application.
+
 ## Plain Node.js
 
 ```typescript
@@ -133,7 +146,7 @@ app.all('/api/pay/*path', toExpressHandler(getPayment));
 
 <Since version="0.8.1" />
 
-The Express, Node.js and fetch-based adapters read at most 1 MiB of a request body and answer `413` for larger ones. Bank callbacks are a few kB. Change the limit with `maxBodySize` (in bytes) on `toExpressHandler`, `toNodeHandler` or `toFetchHandler`:
+The Express, Node.js and fetch-based adapters read at most 1 MiB of a request body and answer `413` for larger ones. Bank callbacks are a few kB. Change the limit with `maxBodySize` (in bytes) on `toExpressHandler`, `toNodeHandler`, `toFetchHandler` or `toH3Handler`:
 
 ```typescript
 app.all('/api/pay/*path', toExpressHandler(payment, { maxBodySize: 64 * 1024 }));
